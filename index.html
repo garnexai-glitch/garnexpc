@@ -8,7 +8,6 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
 window.GARNEX_DEMO=false;
-// ВСТАВЬТЕ СЮДА адрес своего воркера Cloudflare, например 'https://garnexpc-api.garnex.workers.dev'
 window.GARNEX_API='https://garnexpc-api.garnexai.workers.dev';
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,6 +47,8 @@ header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px max(
 .hb.don{color:#ffd77a;border-color:#5a4a1c}
 .hb.gear{padding:0 10px;color:var(--mut)}
 .hb em[hidden]{display:none}
+.hb[hidden]{display:none}
+.hb.adm{padding:0 10px;color:#ff6a5c;border-color:#5a2420}
 .hb.top{padding:0 10px;color:#ffd76a;border-color:#5a4a1c}
 .hb em{position:absolute;top:-6px;right:-6px;background:var(--mg);color:#fff;font-style:normal;font-size:11px;border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
 .stats{width:100%;margin-left:0}
@@ -114,6 +115,7 @@ s.old{color:var(--mut);font-weight:600;font-size:13px}
   <div class="logo">Gar<b>Nex</b>PC</div>
   <div class="hbtns">
     <button class="hb pass" id="bPass"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><span data-i="pass">Пропуск</span><em id="passBadge" hidden></em></button>
+    <button class="hb adm" id="bAdm" hidden aria-label="Admin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></button>
     <button class="hb top" id="bTop" aria-label="Top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9 18h6"/></svg></button>
     <button class="hb don" id="bDon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8 9l4-6 4 6z"/></svg><span data-i="donate">Донат</span></button>
     <button class="hb gear" id="bSet" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -254,6 +256,15 @@ s.old{color:var(--mut);font-weight:600;font-size:13px}
 .lr.me{border-color:var(--cy);background:linear-gradient(90deg,rgba(34,227,255,.14),var(--pan))}
 .lr.me .rk{color:var(--cy)}
 .mebar{position:sticky;bottom:0;margin-top:10px;box-shadow:0 -10px 24px rgba(10,8,20,.8)}
+.adm-sec{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px;display:grid;gap:8px}
+.adm-sec h3{font-size:14px;font-family:Manrope;color:var(--mut)}
+.adm-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.adm-row input,.adm-row select{flex:1 1 140px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--pan2);color:var(--ink);font:inherit;font-size:16px;padding:0 12px}
+.adm-row .btn{min-height:44px}
+.plist{display:grid;gap:6px;max-height:240px;overflow:auto}
+.plist button{display:flex;justify-content:space-between;gap:8px;text-align:left;background:var(--pan2);border:1px solid var(--line);padding:8px 12px;min-height:44px;border-radius:12px;font-size:14px}
+.plist button.sel{border-color:var(--cy);color:var(--cy)}
+.adm-to{font-weight:800;color:var(--cy)}
 .segt{display:flex;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:4px}
 .segt button{flex:1;min-height:38px;background:none;border-radius:10px;font-weight:800;font-size:14px;color:var(--mut)}
 .segt button.act{background:var(--pan2);color:var(--ink);box-shadow:inset 0 -2px 0 #ffc85a}
@@ -270,11 +281,12 @@ s.old{color:var(--mut);font-weight:600;font-size:13px}
 </style>
 <div class="sheet" id="shPass" hidden><div class="shc" role="dialog" aria-modal="true"><div class="shh"><h2 data-i="pass">Пропуск</h2><button class="x" data-close>×</button></div><div class="shb" id="passBody"></div></div></div>
 <div class="sheet" id="shTop" hidden><div class="shc" role="dialog" aria-modal="true"><div class="shh"><h2 data-i="top">Рейтинг</h2><button class="x" data-close>×</button></div><div class="shb" id="topBody"></div></div></div>
+<div class="sheet" id="shAdm" hidden><div class="shc" role="dialog" aria-modal="true"><div class="shh"><h2>Админ-панель</h2><button class="x" data-close>×</button></div><div class="shb" id="admBody"></div></div></div>
 <div class="sheet" id="shDon" hidden><div class="shc" role="dialog" aria-modal="true"><div class="shh"><h2 data-i="donate">Донат</h2><button class="x" data-close>×</button></div><div class="shb" id="donBody"></div></div></div>
 <div class="sheet" id="shSet" hidden><div class="shc" role="dialog" aria-modal="true"><div class="shh"><h2 data-i="settings">Настройки</h2><button class="x" data-close>×</button></div><div class="shb"><div class="sets" id="sets">
   <div class="set"><h3 data-i="currency">Валюта</h3><div class="seg" role="group"><button data-cur="KZT">₸</button><button data-cur="RUB">₽</button><button data-cur="USD">$</button></div></div>
   <div class="set"><h3 data-i="language">Язык</h3><div class="seg" role="group"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></div>
-  <p class="hint">GarNexPC v1.4</p>
+  <p class="hint">GarNexPC v1.5</p>
 </div></div></div></div>
 <div id="pay" hidden role="dialog" aria-modal="true" aria-labelledby="payTitle"><div class="paybox"><h3 id="payTitle"></h3><p id="payTxt"></p><div class="row"><button class="btn gold" id="payOk"></button><button class="btn alt" id="payNo"></button></div></div></div>
 
@@ -540,8 +552,8 @@ function topView(){
   return h;
 }
 let sheet=null;
-function openSheet(id){sheet=id;['shPass','shDon','shSet','shTop'].forEach(x=>document.getElementById(x).hidden=x!==id);document.body.style.overflow=id?'hidden':'';renderSheet()}
-function renderSheet(){if(sheet==='shPass'){const b=document.getElementById('passBody'),st=b.scrollTop;b.innerHTML=passView();b.scrollTop=st}if(sheet==='shDon')document.getElementById('donBody').innerHTML=donView();if(sheet==='shTop')document.getElementById('topBody').innerHTML=topView()}
+function openSheet(id){sheet=id;['shPass','shDon','shSet','shTop','shAdm'].forEach(x=>document.getElementById(x).hidden=x!==id);document.body.style.overflow=id?'hidden':'';renderSheet()}
+function renderSheet(){if(sheet==='shPass'){const b=document.getElementById('passBody'),st=b.scrollTop;b.innerHTML=passView();b.scrollTop=st}if(sheet==='shDon')document.getElementById('donBody').innerHTML=donView();if(sheet==='shTop')document.getElementById('topBody').innerHTML=topView();if(sheet==='shAdm'){const q=document.getElementById('admQ'),qv=q?q.value:'';document.getElementById('admBody').innerHTML=admView();const q2=document.getElementById('admQ');if(q2)q2.value=qv}}
 function render(){
   renderStatic();
   document.getElementById('hMoney').textContent=fmt(S.money);
@@ -656,7 +668,7 @@ function pay(what){
   if(window.GARNEX_API&&tg&&tg.initData&&tg.openInvoice){serverPay(what);return}
   document.getElementById('payTitle').textContent=t('payT')+' · '+st+' ⭐';document.getElementById('payTxt').textContent=t('payTxt');
   document.getElementById('payOk').textContent=t('payDemo');
-  if(window.GARNEX_DEMO===false){document.getElementById('payTxt').textContent=S.lang==='en'?'Payments are coming soon. Stay tuned!':'Покупки скоро появятся. Следите за обновлениями!';var T=window.Telegram&&Telegram.WebApp;document.getElementById('payTxt').textContent+=' [v1.4 · api:'+(window.GARNEX_API?'да':'НЕТ')+' · tg:'+(T?'да':'НЕТ')+' · init:'+(T&&T.initData?'да':'НЕТ')+' · invoice:'+(T&&T.openInvoice?'да':'НЕТ')+' · ver:'+(T&&T.version||'-')+' · '+(T&&T.platform||'-')+']';document.getElementById('payOk').hidden=true}document.getElementById('payNo').textContent=t('cancel');
+  if(window.GARNEX_DEMO===false){document.getElementById('payTxt').textContent=S.lang==='en'?'Payments are coming soon. Stay tuned!':'Покупки скоро появятся. Следите за обновлениями!';document.getElementById('payOk').hidden=true;var T=window.Telegram&&Telegram.WebApp;document.getElementById('payTxt').textContent+=' ['+'v1.5'+' · api:'+(window.GARNEX_API?'да':'НЕТ')+' · tg:'+(T?'да':'НЕТ')+' · init:'+(T&&T.initData?'да':'НЕТ')+' · invoice:'+(T&&T.openInvoice?'да':'НЕТ')+' · ver:'+(T&&T.version||'-')+' · '+(T&&T.platform||'-')+']'}document.getElementById('payNo').textContent=t('cancel');
   document.getElementById('pay').hidden=false;document.getElementById('payOk').focus();
 }
 const itemKey=w=>typeof w==='number'?'pack'+w:w;
@@ -678,8 +690,57 @@ function serverPay(what){
 function serverClaim(){
   const tg=window.Telegram&&Telegram.WebApp;if(!API()||!tg||!tg.initData)return;
   fetch(API()+'/claim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData})})
-   .then(r=>r.json()).then(d=>{let ch=false;(d.items||[]).forEach(i=>{applyItem(i);ch=true});if(d.vip&&!S.vip){S.vip=true;genClients();ch=true}if(ch){haptic('heavy');render()}}).catch(()=>{});
+   .then(r=>r.json()).then(d=>{if(d.error)return;let ch=false;(d.items||[]).forEach(i=>{applyItem(i);ch=true});(d.grants||[]).forEach(g=>{applyGrant(g);ch=true});if(!!d.vip!==!!S.vip){S.vip=!!d.vip;genClients();ch=true;if(S.vip)toast(t('vipGot'),'win')}isAdm=!!d.admin;document.getElementById('bAdm').hidden=!isAdm;if(ch){haptic('heavy');render()}else save()}).catch(()=>{});
 }
+/* ---------- ADMIN ---------- */
+let isAdm=false,admTo='self',admToName='',admFound=[];
+function applyGrant(g){
+  const a=Number(g.amount)||0;
+  if(g.type==='money'){S.money+=a;toast('🎁 Подарок: '+fmt(a),'win')}
+  else if(g.type==='rep'){const b=S.rep;S.rep+=a;UNLOCK.forEach((u,j)=>{if(j&&S.rep>=u&&b<u)setTimeout(()=>toast(t('unlock',{n:j+1}),'win'),2800)});toast('🎁 +'+a+' репутации','win')}
+  else if(g.type==='xp'){S.xp+=a;toast('🎁 +'+a+' опыта пропуска','win')}
+  else if(g.type==='slot'){if(S.farm.slots<MAXS)S.farm.slots++;else S.money+=500000;toast(t('slotBought'),'win')}
+  else if(g.type==='boost'){accrue();S.farm.boost=Math.max(Date.now(),S.farm.boost||0)+864e5;toast(t('boostGot'),'win')}
+  else if(g.type==='part'&&part(g.id)){addInv(g.id,0);toast('🎁 '+pn(part(g.id)),'win')}
+}
+function admPost(path,body){const tg=Telegram.WebApp;return fetch(API()+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({initData:tg.initData},body))}).then(r=>r.json())}
+function admGive(grant){
+  admPost('/admin/grant',{to:admTo,grant}).then(d=>{if(!d.ok)return toast('Ошибка: '+(d.error||'нет доступа'),'bad');
+    toast('Выдано '+(admTo==='self'?'себе':'игроку '+(admToName||admTo)),'win');haptic('medium');if(admTo==='self')setTimeout(serverClaim,300)}).catch(()=>toast('Сервер недоступен','bad'));
+}
+function admSearch(){const q=document.getElementById('admQ').value;admPost('/admin/players',{q}).then(d=>{admFound=d.players||[];renderSheet()}).catch(()=>toast('Сервер недоступен','bad'))}
+function admView(){
+  const cs=CUR[S.cur].s,parts=P.slice().sort((a,b)=>a.c.localeCompare(b.c)||a.price-b.price);
+  return `<div class="adm-sec"><h3>Кому выдать</h3>
+   <div class="segt"><button data-ato="self" class="${admTo==='self'?'act':''}">Себе</button><button data-ato="other" class="${admTo!=='self'?'act':''}">Игроку</button></div>
+   ${admTo!=='self'?`<div class="adm-row"><input id="admQ" placeholder="@ник, имя или ID" value=""><button class="btn" data-asearch="1">Найти</button></div>
+   <div class="plist">${admFound.map(p=>`<button data-apick="${p.id}" data-aname="${(p.u?'@'+p.u:p.n||p.id).replace(/[<>"&]/g,'')}" class="${admTo===p.id?'sel':''}"><span>${(p.n||'Без имени').replace(/[<>&]/g,'')} ${p.u?'· @'+p.u.replace(/[<>&]/g,''):''}</span><span class="hint">${p.id}</span></button>`).join('')||'<p class="hint">Нажмите «Найти». Пустой поиск покажет последних игроков. Игрок появится здесь после того, как хотя бы раз откроет игру.</p>'}</div>
+   <p class="hint">Получатель: <span class="adm-to">${admTo==='other'?'не выбран':admToName||admTo}</span>. Подарок придёт, когда игрок откроет игру.</p>`:'<p class="hint">Награда придёт вам сразу.</p>'}</div>
+  <div class="adm-sec"><h3>Деньги (${cs})</h3><div class="adm-row"><input id="admMoney" type="number" inputmode="numeric" placeholder="Сумма в ${cs}"><button class="btn" data-agive="money">Выдать</button></div>
+   <div class="adm-row">${[10000,100000,1000000].map(v=>`<button class="btn alt sm" data-aquick="${v}">+${num(v)} ${cs}</button>`).join('')}</div></div>
+  <div class="adm-sec"><h3>VIP-пропуск</h3><div class="adm-row"><button class="btn gold" data-agive="vip_on">Включить VIP</button><button class="btn alt" data-agive="vip_off">Забрать VIP</button></div></div>
+  <div class="adm-sec"><h3>Репутация и опыт пропуска</h3>
+   <div class="adm-row"><input id="admRep" type="number" inputmode="numeric" placeholder="Репутация"><button class="btn" data-agive="rep">Выдать</button></div>
+   <div class="adm-row"><input id="admXp" type="number" inputmode="numeric" placeholder="Опыт (100 = 1 уровень)"><button class="btn" data-agive="xp">Выдать</button></div></div>
+  <div class="adm-sec"><h3>Ферма</h3><div class="adm-row"><button class="btn" data-agive="slot">+1 слот фермы</button><button class="btn" data-agive="boost">Ускоритель ×2 на 24 ч</button></div></div>
+  <div class="adm-sec"><h3>Деталь</h3><div class="adm-row"><select id="admPart">${parts.map(p=>`<option value="${p.id}">${catN(p.c)} · ${pn(p)}${p.vip?' (VIP)':''}</option>`).join('')}</select><button class="btn" data-agive="part">Выдать</button></div></div>
+  <p class="hint" style="margin-top:10px">Панель видна только вам: сервер проверяет ваш Telegram ID.</p>`;
+}
+function admClick(d){
+  if(d.ato){admTo=d.ato==='self'?'self':'other';admToName='';renderSheet();if(d.ato==='other'&&!admFound.length)admSearch();return}
+  if(d.asearch)return admSearch();
+  if(d.apick){admTo=d.apick;admToName=d.aname;renderSheet();return}
+  if(admTo==='other')return toast('Сначала выберите игрока','bad');
+  const rate=CUR[S.cur].r;
+  if(d.aquick)return admGive({type:'money',amount:Math.round(+d.aquick*rate)});
+  const g=d.agive;
+  if(g==='money'){const v=+document.getElementById('admMoney').value;if(!v)return toast('Введите сумму','bad');return admGive({type:'money',amount:Math.round(v*rate)})}
+  if(g==='rep'){const v=+document.getElementById('admRep').value;if(!v)return;return admGive({type:'rep',amount:v})}
+  if(g==='xp'){const v=+document.getElementById('admXp').value;if(!v)return;return admGive({type:'xp',amount:v})}
+  if(g==='part')return admGive({type:'part',id:document.getElementById('admPart').value});
+  admGive({type:g});
+}
+
 function grant(){
   if(pending!=null)applyItem(itemKey(pending));
   pending=null;document.getElementById('pay').hidden=true;haptic('heavy');render();
@@ -819,8 +880,9 @@ document.getElementById('view').addEventListener('click',e=>{
   else if(d.collect)collect();
 });
 function sheetClick(e){const b=e.target.closest('button');if(e.target.classList.contains('sheet')||(b&&b.hasAttribute('data-close')))return openSheet(null);if(!b)return;const d=b.dataset;
-  if(d.cl)claim(d.cl[0],+d.cl.slice(1));else if(d.clall)claimAll();else if(d.vip)pay('vip');else if(d.pack)pay(+d.pack);else if(d.don)pay(d.don);else if(d.pt){passTab=d.pt;renderSheet()}else if(d.lb){lbCat=d.lb;renderSheet();document.getElementById('topBody').scrollTop=0}}
-['shPass','shDon','shSet','shTop'].forEach(x=>document.getElementById(x).addEventListener('click',sheetClick));
+  if(d.cl)claim(d.cl[0],+d.cl.slice(1));else if(d.clall)claimAll();else if(d.vip)pay('vip');else if(d.pack)pay(+d.pack);else if(d.don)pay(d.don);else if(d.pt){passTab=d.pt;renderSheet()}else if(d.lb){lbCat=d.lb;renderSheet();document.getElementById('topBody').scrollTop=0}else if(sheet==='shAdm')admClick(d)}
+['shPass','shDon','shSet','shTop','shAdm'].forEach(x=>document.getElementById(x).addEventListener('click',sheetClick));
+document.getElementById('bAdm').addEventListener('click',()=>{if(isAdm)openSheet('shAdm')});
 document.getElementById('bTop').addEventListener('click',()=>openSheet('shTop'));
 document.getElementById('bPass').addEventListener('click',()=>{passTab='rw';openSheet('shPass')});
 document.getElementById('bDon').addEventListener('click',()=>openSheet('shDon'));
