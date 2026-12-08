@@ -9,7 +9,7 @@
 <script>
 window.GARNEX_DEMO=false;
 // ВСТАВЬТЕ СЮДА адрес своего воркера Cloudflare, например 'https://garnexpc-api.garnex.workers.dev'
-window.GARNEX_API='';
+window.GARNEX_API='https://garnexpc-api.garnexai.workers.dev';
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
@@ -274,6 +274,7 @@ s.old{color:var(--mut);font-weight:600;font-size:13px}
 <div class="sheet" id="shSet" hidden><div class="shc" role="dialog" aria-modal="true"><div class="shh"><h2 data-i="settings">Настройки</h2><button class="x" data-close>×</button></div><div class="shb"><div class="sets" id="sets">
   <div class="set"><h3 data-i="currency">Валюта</h3><div class="seg" role="group"><button data-cur="KZT">₸</button><button data-cur="RUB">₽</button><button data-cur="USD">$</button></div></div>
   <div class="set"><h3 data-i="language">Язык</h3><div class="seg" role="group"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></div>
+  <p class="hint">GarNexPC v1.4</p>
 </div></div></div></div>
 <div id="pay" hidden role="dialog" aria-modal="true" aria-labelledby="payTitle"><div class="paybox"><h3 id="payTitle"></h3><p id="payTxt"></p><div class="row"><button class="btn gold" id="payOk"></button><button class="btn alt" id="payNo"></button></div></div></div>
 
@@ -655,7 +656,7 @@ function pay(what){
   if(window.GARNEX_API&&tg&&tg.initData&&tg.openInvoice){serverPay(what);return}
   document.getElementById('payTitle').textContent=t('payT')+' · '+st+' ⭐';document.getElementById('payTxt').textContent=t('payTxt');
   document.getElementById('payOk').textContent=t('payDemo');
-  if(window.GARNEX_DEMO===false){document.getElementById('payTxt').textContent=S.lang==='en'?'Payments are coming soon. Stay tuned!':'Покупки скоро появятся. Следите за обновлениями!';document.getElementById('payOk').hidden=true}document.getElementById('payNo').textContent=t('cancel');
+  if(window.GARNEX_DEMO===false){document.getElementById('payTxt').textContent=S.lang==='en'?'Payments are coming soon. Stay tuned!':'Покупки скоро появятся. Следите за обновлениями!';var T=window.Telegram&&Telegram.WebApp;document.getElementById('payTxt').textContent+=' [v1.4 · api:'+(window.GARNEX_API?'да':'НЕТ')+' · tg:'+(T?'да':'НЕТ')+' · init:'+(T&&T.initData?'да':'НЕТ')+' · invoice:'+(T&&T.openInvoice?'да':'НЕТ')+' · ver:'+(T&&T.version||'-')+' · '+(T&&T.platform||'-')+']';document.getElementById('payOk').hidden=true}document.getElementById('payNo').textContent=t('cancel');
   document.getElementById('pay').hidden=false;document.getElementById('payOk').focus();
 }
 const itemKey=w=>typeof w==='number'?'pack'+w:w;
