@@ -6,7 +6,11 @@
 <title>GarNexPC</title>
 <meta name="claude:search" content="GarNexPC — игра-прототип для Telegram Mini App: покупаешь комплектующие (Ryzen, Intel Core, Xeon, GeForce GT, GTX, RTX, Radeon) в магазине и на барахолке, собираешь компьютер в корпусе, тестируешь его и продаёшь клиентам с разными запросами. Корпус показан в 3D: его можно вращать, детали объёмные, вентиляторы крутятся. Есть стартовый бонус, боевой пропуск на 50 уровней с обычной и VIP-дорожкой, донат мини-ферма майнинга из собранных ПК и рейтинг топ-100 с пьедесталом золото, серебро, бронза. Можно переключать валюту (тенге, рубли, доллары) и язык (русский, английский), торговаться на барахолке и выставлять свои детали. Тёмный неоновый интерфейс с RGB-подсветкой. Симулятор сборки ПК и перепродажи, похож на PC Building Simulator.">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script>window.GARNEX_DEMO=false;</script>
+<script>
+window.GARNEX_DEMO=false;
+// ВСТАВЬТЕ СЮДА адрес своего воркера Cloudflare, например 'https://garnexpc-api.garnex.workers.dev'
+window.GARNEX_API='';
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -357,7 +361,7 @@ ru:{rep:'Репутация',day:'День',test:'Запустить тест',c
  xpHow:'Опыт: тест +20, продажа ПК +50, покупка на барахолке +5, удачный торг +5, продажа объявления +10, новый день +10',
  donate:'Донат',packs:['Мешок денег','Сейф','Банк'],repR:'+{n} репутации',
  payT:'Оплата Telegram Stars',payTxt:'Настоящая оплата заработает, когда игра запущена как Mini App в вашем боте: сервер бота создаёт счёт в Stars, а игра открывает его. Сейчас это прототип, поэтому покупку можно включить в демо-режиме, чтобы проверить, как всё работает.',
- payDemo:'Включить (демо)',cancel:'Отмена',vipGot:'VIP-пропуск активирован! Награды VIP открыты',packGot:'Зачислено {m}',lvlUp:'Новый уровень пропуска: {n}! Забери награду',claimed:'Получено: {r}',claimedN:'Наград получено: {n}',startB:'Стартовый бонус: {m}',exclusive:'эксклюзив',needSales:'Продай ещё {n} ПК, чтобы закончить день',daySales:'Продажи за день',top:'Рейтинг',top100:'Топ-100',byMoney:'Капитал',bySold:'Продано ПК',byBest:'Бенчмарк',you:'Вы',pcs:'ПК',pts2:'очк.',lbDemo:'Пока это демо-рейтинг с примерами игроков, ваши результаты настоящие. Общий топ заработает, когда игра подключена к серверу бота.',outTop:'Вы на {n} месте',settings:'Настройки',currency:'Валюта',language:'Язык',rewards:'Награды',vipInfo:'Что даёт VIP',
+ payDemo:'Включить (демо)',cancel:'Отмена',vipGot:'VIP-пропуск активирован! Награды VIP открыты',packGot:'Зачислено {m}',lvlUp:'Новый уровень пропуска: {n}! Забери награду',claimed:'Получено: {r}',claimedN:'Наград получено: {n}',startB:'Стартовый бонус: {m}',exclusive:'эксклюзив',payWait:'Оплата прошла, начисляем награду…',payFail:'Оплата не прошла',payErr:'Не удалось связаться с сервером оплаты, попробуйте позже',needSales:'Продай ещё {n} ПК, чтобы закончить день',daySales:'Продажи за день',top:'Рейтинг',top100:'Топ-100',byMoney:'Капитал',bySold:'Продано ПК',byBest:'Бенчмарк',you:'Вы',pcs:'ПК',pts2:'очк.',lbDemo:'Пока это демо-рейтинг с примерами игроков, ваши результаты настоящие. Общий топ заработает, когда игра подключена к серверу бота.',outTop:'Вы на {n} месте',settings:'Настройки',currency:'Валюта',language:'Язык',rewards:'Награды',vipInfo:'Что даёт VIP',
  farm:'Ферма',farmT:'Майнинг-ферма',hash:'Хешрейт',perH:'в час',wallet:'Кошелёк фермы',cap:'копит до {n} ч',collect:'Забрать {m}',putFarm:'Поставить текущий ПК на ферму',needTested:'Собери и протестируй ПК, потом его можно поставить на ферму',
  noSlot:'Нет свободных слотов. Купи ещё слот',onFarm:'ПК поставлен на ферму: {h} MH/s',slotFree:'Свободный слот',buySlot:'Купить слот за {m}',slotBought:'Новый слот фермы!',remove:'Разобрать',removed:'Риг разобран, детали на складе',
  farmHint:'Любой протестированный ПК можно оставить себе и майнить. Чем мощнее видеокарта, тем больше доход. Ферма работает, даже когда игра закрыта, но кошелёк копит ограниченное время.',
@@ -386,7 +390,7 @@ en:{rep:'Reputation',day:'Day',test:'Run test',clear:'Move all to storage',hint:
  xpHow:'XP: test +20, PC sale +50, flea market buy +5, successful haggle +5, listing sold +10, new day +10',
  donate:'Top up',packs:['Bag of cash','Safe','Bank'],repR:'+{n} reputation',
  payT:'Telegram Stars payment',payTxt:'Real payments will work once the game runs as a Mini App in your bot: the bot server creates a Stars invoice and the game opens it. This is a prototype, so you can switch the purchase on in demo mode to see how it works.',
- payDemo:'Turn on (demo)',cancel:'Cancel',vipGot:'VIP pass activated! VIP rewards unlocked',packGot:'Added {m}',lvlUp:'Pass level {n}! Claim your reward',claimed:'Claimed: {r}',claimedN:'Rewards claimed: {n}',startB:'Starting bonus: {m}',exclusive:'exclusive',needSales:'Sell {n} more PC to finish the day',daySales:'Sales today',top:'Leaderboard',top100:'Top 100',byMoney:'Capital',bySold:'PCs sold',byBest:'Benchmark',you:'You',pcs:'PCs',pts2:'pts',lbDemo:'This is a demo leaderboard with sample players; your own stats are real. The shared top will work once the game is connected to the bot server.',outTop:'You are #{n}',settings:'Settings',currency:'Currency',language:'Language',rewards:'Rewards',vipInfo:'VIP perks',
+ payDemo:'Turn on (demo)',cancel:'Cancel',vipGot:'VIP pass activated! VIP rewards unlocked',packGot:'Added {m}',lvlUp:'Pass level {n}! Claim your reward',claimed:'Claimed: {r}',claimedN:'Rewards claimed: {n}',startB:'Starting bonus: {m}',exclusive:'exclusive',payWait:'Payment done, adding your reward…',payFail:'Payment failed',payErr:'Could not reach the payment server, try later',needSales:'Sell {n} more PC to finish the day',daySales:'Sales today',top:'Leaderboard',top100:'Top 100',byMoney:'Capital',bySold:'PCs sold',byBest:'Benchmark',you:'You',pcs:'PCs',pts2:'pts',lbDemo:'This is a demo leaderboard with sample players; your own stats are real. The shared top will work once the game is connected to the bot server.',outTop:'You are #{n}',settings:'Settings',currency:'Currency',language:'Language',rewards:'Rewards',vipInfo:'VIP perks',
  farm:'Farm',farmT:'Mining farm',hash:'Hashrate',perH:'per hour',wallet:'Farm wallet',cap:'fills for up to {n} h',collect:'Collect {m}',putFarm:'Put current PC on the farm',needTested:'Build and test a PC, then you can put it on the farm',
  noSlot:'No free slots. Buy another slot',onFarm:'PC added to the farm: {h} MH/s',slotFree:'Free slot',buySlot:'Buy a slot for {m}',slotBought:'New farm slot!',remove:'Dismantle',removed:'Rig dismantled, parts are in storage',
  farmHint:'Keep any tested PC for yourself and mine. The stronger the graphics card, the more it earns. The farm works even while the game is closed, but the wallet only fills for a limited time.',
@@ -648,14 +652,35 @@ let pending=null;
 function pay(what){
   pending=what;const st=DON[what]||PACKS[what].stars;
   const tg=window.Telegram&&Telegram.WebApp;
-  if(tg&&tg.openInvoice&&window.GARNEX_INVOICE){try{tg.openInvoice(window.GARNEX_INVOICE(what),s=>{if(s==='paid')grant()});return}catch(e){}}
+  if(window.GARNEX_API&&tg&&tg.initData&&tg.openInvoice){serverPay(what);return}
   document.getElementById('payTitle').textContent=t('payT')+' · '+st+' ⭐';document.getElementById('payTxt').textContent=t('payTxt');
   document.getElementById('payOk').textContent=t('payDemo');
   if(window.GARNEX_DEMO===false){document.getElementById('payTxt').textContent=S.lang==='en'?'Payments are coming soon. Stay tuned!':'Покупки скоро появятся. Следите за обновлениями!';document.getElementById('payOk').hidden=true}document.getElementById('payNo').textContent=t('cancel');
   document.getElementById('pay').hidden=false;document.getElementById('payOk').focus();
 }
+const itemKey=w=>typeof w==='number'?'pack'+w:w;
+function applyItem(i){
+  if(i==='vip'){S.vip=true;genClients();toast(t('vipGot'),'win')}
+  else if(i==='slot'){if(S.farm.slots<MAXS)S.farm.slots++;else S.money+=500000;toast(t('slotBought'),'win')}
+  else if(i==='boost'){accrue();S.farm.boost=Math.max(Date.now(),S.farm.boost||0)+864e5;toast(t('boostGot'),'win')}
+  else if(/^pack\d$/.test(i)){const p=PACKS[+i[4]];S.money+=p.money;toast(t('packGot',{m:fmt(p.money)}),'win')}
+}
+const API=()=>String(window.GARNEX_API||'').replace(/\/$/,'');
+function serverPay(what){
+  const tg=Telegram.WebApp;
+  fetch(API()+'/invoice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData,item:itemKey(what)})})
+   .then(r=>r.json()).then(d=>{if(!d.link)throw new Error(d.error);
+     tg.openInvoice(d.link,st=>{if(st==='paid'){toast(t('payWait'));[1500,4000,9000].forEach(ms=>setTimeout(serverClaim,ms))}else if(st==='failed')toast(t('payFail'),'bad')})})
+   .catch(()=>toast(t('payErr'),'bad'));
+  pending=null;
+}
+function serverClaim(){
+  const tg=window.Telegram&&Telegram.WebApp;if(!API()||!tg||!tg.initData)return;
+  fetch(API()+'/claim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData})})
+   .then(r=>r.json()).then(d=>{let ch=false;(d.items||[]).forEach(i=>{applyItem(i);ch=true});if(d.vip&&!S.vip){S.vip=true;genClients();ch=true}if(ch){haptic('heavy');render()}}).catch(()=>{});
+}
 function grant(){
-  if(pending==='vip'){S.vip=true;genClients();toast(t('vipGot'),'win')}else if(pending==='slot'){S.farm.slots=Math.min(MAXS,S.farm.slots+1);toast(t('slotBought'),'win')}else if(pending==='boost'){accrue();S.farm.boost=Math.max(Date.now(),S.farm.boost||0)+864e5;toast(t('boostGot'),'win')}else if(pending!=null){S.money+=PACKS[pending].money;toast(t('packGot',{m:fmt(PACKS[pending].money)}),'win')}
+  if(pending!=null)applyItem(itemKey(pending));
   pending=null;document.getElementById('pay').hidden=true;haptic('heavy');render();
 }
 function rCard(tr,l){
@@ -1027,6 +1052,7 @@ const R3=(()=>{
 function onSlot(c){if(B()[c])uninstall(c);else{tab=S.inv.some(x=>part(x.id).c===c)?'inv':'shop';cat=c;grp='all';renderTabs();renderView();toast(t('needPart',{n:catN(c)}))}}
 try{document.fonts&&document.fonts.ready.then(()=>R3&&R3.update())}catch(e){}
 try{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}}catch(e){}
+setTimeout(serverClaim,800);
 render();
 if(S.day===1&&!S.sold&&!S.inv.length&&!Object.keys(S.build).length)setTimeout(()=>toast(t('welcome')+'. '+t('startB',{m:fmt(START)})),400);
 }
