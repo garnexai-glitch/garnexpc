@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GarNexPC</title>
-<meta name="claude:search" content="GarNexPC — игра-прототип для Telegram Mini App: покупаешь комплектующие (Ryzen, Intel Core, Xeon, GeForce GT, GTX, RTX, Radeon) в магазине и на барахолке, собираешь компьютер в корпусе, тестируешь его и продаёшь клиентам с разными запросами. Корпус показан в 3D: его можно вращать, детали объёмные, вентиляторы крутятся. Есть стартовый бонус, боевой пропуск на 50 уровней с обычной и VIP-дорожкой, донат мини-ферма майнинга из собранных ПК и рейтинг топ-100 с пьедесталом золото, серебро, бронза. Можно переключать валюту (тенге, рубли, доллары) и язык (русский, английский), торговаться на барахолке и выставлять свои детали. Тёмный неоновый интерфейс с RGB-подсветкой. Симулятор сборки ПК и перепродажи, похож на PC Building Simulator.">
+<meta name="claude:search" content="GarNexPC — игра-прототип для Telegram Mini App: покупаешь комплектующие (Ryzen, Intel Core, Xeon, GeForce GT, GTX, RTX, Radeon) в магазине и на барахолке, собираешь компьютер в корпусе, тестируешь его и продаёшь клиентам с разными запросами. Корпус показан в 3D: его можно вращать, детали объёмные, вентиляторы крутятся. Есть стартовый бонус, боевой пропуск на 50 уровней с обычной и VIP-дорожкой, донат новогодний снег и гирлянды с настройками, мини-ферма майнинга из собранных ПК и рейтинг топ-100 настоящих игроков по капиталу, продажам, бенчмарку и ферме с пьедесталом. Можно переключать валюту (тенге, рубли, доллары) и язык (русский, английский), торговаться на барахолке и выставлять свои детали. Тёмный неоновый интерфейс с RGB-подсветкой. Симулятор сборки ПК и перепродажи, похож на PC Building Simulator.">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
 window.GARNEX_DEMO=false;
@@ -42,12 +42,28 @@ header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px max(
 .chip{background:var(--pan);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px;white-space:nowrap}
 .chip small{color:var(--mut);font-weight:600;margin-right:4px}
 .chip.money{color:var(--ok)}
+.chip.rate{color:#ffd76a}
 .hbtns{display:flex;gap:6px;margin-left:auto}
 .hb{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:12px;font-weight:800;font-size:14px;position:relative;background:var(--pan);border:1px solid var(--line)}
 .hb.pass{background:linear-gradient(135deg,#ffe08a,#ffb648);color:#2a1700;border:0}
 .hb.don{color:#ffd77a;border-color:#5a4a1c}
 .hb.gear{padding:0 10px;color:var(--mut)}
 .hb em[hidden]{display:none}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:14}
+header{position:sticky}
+.garland{position:absolute;left:0;right:0;top:-2px;height:30px;pointer-events:none;z-index:1;overflow:visible}
+
+.rigbox .garland{top:0;z-index:3}
+.garland svg{display:block;width:100%;height:30px;overflow:visible}
+.garland .bl{transform-box:fill-box;transform-origin:center}
+.garland.blink .bl{animation:blk 1.6s ease-in-out infinite}
+.garland.blink .bl.k1{animation-delay:.53s}.garland.blink .bl.k2{animation-delay:1.06s}
+.garland.chase .bl{animation:blk 1.2s steps(1) infinite}.garland.chase .bl.k1{animation-delay:.4s}.garland.chase .bl.k2{animation-delay:.8s}
+@keyframes blk{0%,100%{opacity:1;filter:brightness(1.25)}50%{opacity:.25;filter:brightness(.6)}}
+.garland[hidden]{display:none}
+.set .seg button[data-ny]{min-width:0;padding:0 12px;font-size:14px}
+.set .row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.set .row2 span{font-size:14px}
 .hb[hidden]{display:none}
 .hb.adm{padding:0 10px;color:#ff6a5c;border-color:#5a2420}
 .hb.top{padding:0 10px;color:#ffd76a;border-color:#5a4a1c}
@@ -112,7 +128,9 @@ s.old{color:var(--mut);font-weight:600;font-size:13px}
 .pack div{width:46px;height:46px;border-radius:14px;background:radial-gradient(circle at 30% 30%,#ffe08a,#c9871f);box-shadow:0 6px 20px rgba(255,190,80,.3)}
 .pack .pk1{border-radius:10px;background:linear-gradient(145deg,#d9d6ea,#6d6a84)}.pack .pk2{border-radius:8px 8px 4px 4px;background:linear-gradient(145deg,#8be0ff,#3d58c9)}
 </style>
+<canvas id="snow" aria-hidden="true"></canvas>
 <header>
+  <div class="garland" aria-hidden="true"></div>
   <div class="logo">Gar<b>Nex</b>PC</div>
   <div class="hbtns">
     <button class="hb pass" id="bPass"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><span data-i="pass">Пропуск</span><em id="passBadge" hidden></em></button>
@@ -123,6 +141,7 @@ s.old{color:var(--mut);font-weight:600;font-size:13px}
   </div>
   <div class="stats">
     <span class="chip money" id="hMoney">0 ₸</span>
+    <span class="chip rate" id="hRate">★ —</span>
     <span class="chip"><small data-i="rep">Репутация</small><span id="hRep">0</span></span>
     <span class="chip"><small data-i="day">День</small><span id="hDay">1</span></span>
   </div>
@@ -159,14 +178,14 @@ s.old{color:var(--mut);font-weight:600;font-size:13px}
 </style>
 <main class="wrap">
 <section class="left">
-  <div class="rigbox"><div id="rig"></div></div>
+  <div class="rigbox"><div class="garland g2" aria-hidden="true"></div><div id="rig"></div></div>
   <div class="panel">
     <div class="score" id="score"></div>
     <div class="meta" id="meta"></div>
     <div class="bar" id="bar" hidden><i></i></div>
     <div class="row">
       <button class="btn" id="bTest" data-i="test">Запустить тест</button>
-      <button class="btn alt" id="bClear" data-i="clear">Снять всё на склад</button>
+      <button class="btn alt" id="bClear" data-i="clear">Снять детали</button>
     </div>
     <p class="hint" data-i="hint">Крути корпус пальцем или мышкой. Нажми на деталь на складе, чтобы поставить её, и на деталь в корпусе, чтобы снять.</p>
   </div>
@@ -236,7 +255,7 @@ s.old{color:var(--mut);font-weight:600;font-size:13px}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
 @media(min-width:700px){.sheet{align-items:center}.shc{border-radius:24px;border-bottom:1px solid var(--line);max-height:86vh}}
 .shh{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
-.shh h2{font-size:19px;flex:1}.shh .x{background:var(--pan2);width:40px;min-height:40px;font-size:20px;line-height:1}
+.shh h2{font-size:19px;flex:1}.shh .x{background:var(--pan2);width:40px;min-height:40px;display:grid;place-items:center;color:var(--mut)}
 .shb{overflow-y:auto;padding:12px 16px calc(20px + env(safe-area-inset-bottom));overscroll-behavior:contain}
 .pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;margin:14px 0 10px}
 .pd{display:grid;justify-items:center;gap:6px;text-align:center}
@@ -254,9 +273,10 @@ s.old{color:var(--mut);font-weight:600;font-size:13px}
 .lr .rk{font-family:Unbounded;font-weight:800;color:var(--mut);font-size:13px;text-align:center}
 .lr .a{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#120018;font-size:14px}
 .lr .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.lr .vl{font-weight:800;white-space:nowrap}
-.lr.me{border-color:var(--cy);background:linear-gradient(90deg,rgba(34,227,255,.14),var(--pan))}
+.lr.me{border-color:var(--cy);background:linear-gradient(90deg,#0f3442,#1a1633);color:#fff}
+.lr.me .nm,.lr.me .vl{color:#fff}
 .lr.me .rk{color:var(--cy)}
-.mebar{position:sticky;bottom:0;margin-top:10px;box-shadow:0 -10px 24px rgba(10,8,20,.8)}
+.mebar{position:sticky;bottom:0;margin-top:10px;box-shadow:0 -10px 24px rgba(10,8,20,.9);opacity:1;z-index:2}
 .adm-sec{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px;display:grid;gap:8px}
 .adm-sec h3{font-size:14px;font-family:Manrope;color:var(--mut)}
 .adm-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -267,7 +287,7 @@ s.old{color:var(--mut);font-weight:600;font-size:13px}
 .plist button.sel{border-color:var(--cy);color:var(--cy)}
 .adm-to{font-weight:800;color:var(--cy)}
 .segt{display:flex;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:4px}
-.segt button{flex:1;min-height:38px;background:none;border-radius:10px;font-weight:800;font-size:14px;color:var(--mut)}
+.segt button{flex:1;min-height:38px;padding:0 4px;background:none;border-radius:10px;font-weight:800;font-size:14px;color:var(--mut)}
 .segt button.act{background:var(--pan2);color:var(--ink);box-shadow:inset 0 -2px 0 #ffc85a}
 .set h3{font-size:14px;font-family:Manrope;color:var(--mut);margin-bottom:6px}
 .set .seg{display:inline-flex}.set .seg button{min-height:42px;min-width:56px;font-size:15px}
@@ -280,15 +300,46 @@ s.old{color:var(--mut);font-weight:600;font-size:13px}
 .dcard.big{border-color:#6b5a20;background:radial-gradient(120% 140% at 100% 0%,#4a3a12,#1a1530 60%)}
 .dcard .gi{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center}
 </style>
-<div class="sheet" id="shPass" hidden><div class="shc" role="dialog" aria-modal="true"><div class="shh"><h2 data-i="pass">Пропуск</h2><button class="x" data-close>×</button></div><div class="shb" id="passBody"></div></div></div>
-<div class="sheet" id="shTop" hidden><div class="shc" role="dialog" aria-modal="true"><div class="shh"><h2 data-i="top">Рейтинг</h2><button class="x" data-close>×</button></div><div class="shb" id="topBody"></div></div></div>
-<div class="sheet" id="shAdm" hidden><div class="shc" role="dialog" aria-modal="true"><div class="shh"><h2>Админ-панель</h2><button class="x" data-close>×</button></div><div class="shb" id="admBody"></div></div></div>
-<div class="sheet" id="shDon" hidden><div class="shc" role="dialog" aria-modal="true"><div class="shh"><h2 data-i="donate">Донат</h2><button class="x" data-close>×</button></div><div class="shb" id="donBody"></div></div></div>
-<div class="sheet" id="shSet" hidden><div class="shc" role="dialog" aria-modal="true"><div class="shh"><h2 data-i="settings">Настройки</h2><button class="x" data-close>×</button></div><div class="shb"><div class="sets" id="sets">
+<div class="sheet" id="shPass" hidden><div class="shc" role="dialog" aria-modal="true"><div class="shh"><h2 data-i="pass">Пропуск</h2><button class="x" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="shb" id="passBody"></div></div></div>
+<div class="sheet" id="shTop" hidden><div class="shc" role="dialog" aria-modal="true"><div class="shh"><h2 data-i="top">Рейтинг</h2><button class="x" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="shb" id="topBody"></div></div></div>
+<div class="sheet" id="shAdm" hidden><div class="shc" role="dialog" aria-modal="true"><div class="shh"><h2>Админ-панель</h2><button class="x" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="shb" id="admBody"></div></div></div>
+<div class="sheet" id="shBuild" hidden><div class="shc" role="dialog" aria-modal="true"><div class="shh"><h2 data-i="partsT">Детали в корпусе</h2><button class="x" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="shb" id="buildBody"></div></div></div>
+<div class="sheet" id="shDon" hidden><div class="shc" role="dialog" aria-modal="true"><div class="shh"><h2 data-i="donate">Донат</h2><button class="x" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="shb" id="donBody"></div></div></div>
+<div class="sheet" id="shSet" hidden><div class="shc" role="dialog" aria-modal="true"><div class="shh"><h2 data-i="settings">Настройки</h2><button class="x" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="shb"><div class="sets" id="sets">
+  <div class="set"><h3 data-i="nyT">Новогоднее оформление</h3>
+    <div style="display:grid;gap:10px">
+      <div class="row2"><span data-i="nySnow">Снег</span><div class="seg"><button data-ny="snow:1" data-i="on">Вкл</button><button data-ny="snow:0" data-i="off">Выкл</button></div></div>
+      <div class="row2"><span data-i="nyAmt">Количество снега</span><div class="seg"><button data-ny="amt:low" data-i="low">Мало</button><button data-ny="amt:mid" data-i="mid">Средне</button><button data-ny="amt:high" data-i="high">Много</button></div></div>
+      <div class="row2"><span data-i="nySize">Размер снежинок</span><div class="seg"><button data-ny="size:s" data-i="small">Мелкий</button><button data-ny="size:m" data-i="medium">Средний</button><button data-ny="size:l" data-i="large">Крупный</button></div></div>
+      <div class="row2"><span data-i="nyGar">Гирлянда</span><div class="seg"><button data-ny="gar:1" data-i="on">Вкл</button><button data-ny="gar:0" data-i="off">Выкл</button></div></div>
+      <div class="row2"><span data-i="nyMode">Свет гирлянды</span><div class="seg"><button data-ny="mode:blink" data-i="mBlink">Мигает</button><button data-ny="mode:chase" data-i="mChase">Бегущий</button><button data-ny="mode:steady" data-i="mSteady">Горит</button></div></div>
+      <div class="row2"><span data-i="nyPal">Цвета гирлянды</span><div class="seg"><button data-ny="pal:multi" data-i="pMulti">Разноцв.</button><button data-ny="pal:warm" data-i="pWarm">Тёплые</button><button data-ny="pal:cold" data-i="pCold">Холодные</button></div></div>
+    </div></div>
   <div class="set"><h3 data-i="currency">Валюта</h3><div class="seg" role="group"><button data-cur="KZT">₸</button><button data-cur="RUB">₽</button><button data-cur="USD">$</button></div></div>
   <div class="set"><h3 data-i="language">Язык</h3><div class="seg" role="group"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></div>
-  <p class="hint">GarNexPC v1.7</p>
+  <p class="hint">GarNexPC v2.1</p>
 </div></div></div></div>
+<style>
+#rev{position:fixed;inset:0;z-index:45;background:rgba(6,4,14,.6);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px}
+#rev[hidden]{display:none}
+.revbox{background:linear-gradient(160deg,#1f1a3d,#15122a);border:1px solid var(--line);border-radius:22px;padding:20px;max-width:400px;width:100%;display:grid;gap:10px;text-align:center;animation:up .25s ease-out}
+.revbox .stars{justify-content:center;font-size:30px}
+#revStars{display:flex;align-items:center;justify-content:center;gap:10px}#revStars b{font-family:Unbounded;font-size:24px;color:#ffd76a}
+#revTxt{font-size:16px;margin:0}
+.stars{display:inline-flex;gap:2px;vertical-align:-2px}
+.st{width:16px;height:16px;display:inline-block;background:#3a3560;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.st.f{background:#ffc83d}.st.h{background:linear-gradient(90deg,#ffc83d 50%,#3a3560 50%)}
+.revbox .st{width:30px;height:30px}
+.badc{color:var(--bad)!important}
+.ratec{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(135deg,#2a2210,var(--pan) 60%);border:1px solid #4d3f18;border-radius:16px;padding:12px 14px}
+.ratec .rr{display:flex;align-items:center;gap:8px}.ratec .st{width:20px;height:20px}.ratec b{font-family:Unbounded;font-size:20px;color:#ffd76a}
+.revc{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:4px}
+.revc .rh{display:flex;justify-content:space-between;align-items:center;gap:8px}.revc p{margin:0;font-size:14px}
+.srch{display:flex;gap:8px;margin-top:6px}
+.srch input,.srch select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--pan);color:var(--ink);font:inherit;font-size:16px;padding:0 12px}
+.srch input{flex:1 1 auto;min-width:0}.srch select{flex:0 0 auto;max-width:44%}
+</style>
+<div id="rev" hidden role="dialog" aria-modal="true"><div class="revbox"><span class="hint" data-i="newReview">Новый отзыв</span><b id="revWho"></b><div id="revStars"></div><p id="revTxt"></p><span id="revRep" class="hint"></span><button class="btn" id="revOk">OK</button></div></div>
 <div id="pay" hidden role="dialog" aria-modal="true" aria-labelledby="payTitle"><div class="paybox"><h3 id="payTitle"></h3><p id="payTxt"></p><div class="row"><button class="btn gold" id="payOk"></button><button class="btn alt" id="payNo"></button></div></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -338,7 +389,7 @@ const add=(c,o)=>P.push(Object.assign({id:c+P.filter(x=>x.c===c).length,c},o));
  ['Kingston NV2 1 ТБ','NVMe 1 ТБ','NVMe',7,1,25000],['Samsung 990 Pro 2 ТБ','NVMe 2 ТБ','NVMe',9,2,60000],['Crucial T705 4 ТБ','NVMe 4 ТБ','NVMe',12,3,150000]
 ].forEach(([n,sh,g,p,t,price])=>add('ssd',{n,sh,g,p,t,price}));
 [['Aerocool VX 250W',250,'',1,8000],['Chieftec 350W',350,'',1,11000],['Aerocool VX 400W',400,'',1,13000],['DeepCool PF450',450,'80+ White',1,15000],['DeepCool PK500D',500,'80+ Bronze',1,20000],['Chieftec Proton 550W',550,'80+ Bronze',1,24000],['be quiet! System Power 600W',600,'80+ Bronze',1,27000],
- ['Corsair RM650e',650,'80+ Gold',1,35000],['Corsair RM750e',750,'80+ Gold',2,45000],['Seasonic Focus GX-850',850,'80+ Gold',2,55000],['be quiet! Dark Power 1000W',1000,'80+ Platinum',3,80000],['Corsair HX1200',1200,'80+ Platinum',4,110000],['Seasonic Prime TX-1600',1600,'80+ Titanium',4,170000]
+ ['Corsair RM650e',650,'80+ Gold',1,35000],['Corsair RM750e',750,'80+ Gold',2,45000],['Seasonic Focus GX-850',850,'80+ Gold',2,55000],['be quiet! Dark Power 1000W',1000,'80+ Platinum',3,80000],['Corsair HX1200',1200,'80+ Platinum',4,110000],['Seasonic Prime TX-1600',1600,'80+ Titanium',4,170000],['Super Flower Leadex 2000W',2000,'80+ Platinum',4,240000]
 ].forEach(([n,watt,cert,t,price])=>add('psu',{n,watt,cert,t,price,g:watt<500?'до 500 Вт':watt<850?'500–750 Вт':'от 850 Вт'}));
 [['Aerocool Cylon Mini',1,12000,1,0],['Zalman S2',1,14000,0,0],['DeepCool CC560',1,22000,1,0],['Montech Air 903',1,30000,0,1],['NZXT H5 Flow',2,40000,0,1],['Corsair 4000D Airflow',2,48000,0,2],['Lian Li O11 Dynamic EVO',3,70000,1,2],['Corsair 5000D RGB',3,85000,1,3],['Lian Li O11 Vision',4,95000,1,3]
 ].forEach(([n,t,price,rgb,p])=>add('case',{n,t,price,rgb,p}));
@@ -347,12 +398,14 @@ add('cool',{id:'vx2',n:'GarNex FrostBite 360 RGB',tdp:400,t:1,price:120000,rgb:1
 add('ram',{id:'vx3',n:'GarNex Neon RGB 2×16 ГБ DDR5-7200',g:'DDR5',d:'DDR5',p:17,t:1,price:90000,rgb:1,vip:1});
 add('psu',{id:'vx4',n:'GarNex Volt 1300W',watt:1300,cert:'80+ Titanium',t:1,price:140000,g:'от 850 Вт',vip:1});
 add('gpu',{id:'vx5',n:'GeForce RTX 5090 GarNex Edition',sh:'RTX 5090 GN',g:'RTX',p:130,w:575,t:1,price:1500000,rgb:1,vip:1});
+add('case',{id:'oc1',n:'Open Bench Table (открытый)',t:1,price:25000,rgb:0,p:1,open:1});
+add('case',{id:'oc2',n:'Thermaltake Core P3 TG (открытый)',t:2,price:65000,rgb:1,p:2,open:1});
 add('case',{id:'vx6',n:'GarNex Monolith XL',t:1,price:220000,rgb:1,p:4,vip:1});
 const part=id=>P.find(x=>x.id===id);
 const byName=n=>P.find(x=>x.n===n).id;
 /* ---------- I18N + CURRENCY ---------- */
 const L={
-ru:{rep:'Репутация',day:'День',test:'Запустить тест',clear:'Снять всё на склад',hint:'Крути корпус пальцем или мышкой. Нажми на деталь на складе, чтобы поставить её, и на деталь в корпусе, чтобы снять.',sample:'Прототип: цены и курсы валют примерные, баланс черновой.',
+ru:{rep:'Репутация',day:'День',test:'Запустить тест',clear:'Снять детали',hint:'Крути корпус на 360° пальцем или мышкой. Нажми на деталь на складе, чтобы поставить её, и на деталь в корпусе, чтобы снять.',sample:'Прототип: цены и курсы валют примерные, баланс черновой.',
  shop:'Магазин',market:'Барахолка',inv:'Склад',clients:'Клиенты',
  case:'Корпус',mb:'Мат. плата',cpu:'Процессор',cool:'Кулер',ram:'ОЗУ',gpu:'Видеокарта',ssd:'Накопитель',psu:'Блок питания',noCase:'Нет корпуса',
  pts:'очков в бенчмарке',installed:'деталей установлено',ready:'Готов',toTest:'к тесту',power:'Питание',W:'Вт',invested:'Вложено',missing:'Не хватает',
@@ -363,7 +416,7 @@ ru:{rep:'Репутация',day:'День',test:'Запустить тест',c
  newDay:'День {d}. Аренда мастерской −{m}. Новые клиенты и объявления',welcome:'Добро пожаловать в GarNexPC! Купи детали, собери ПК и продай клиенту',needPart:'Нужна деталь: {n}',
  cools:'Отводит до {n} Вт',force:'Сила',bonus:'Бонус +',basic:'Обычный корпус',used:'б/у',repN:'репутация {n}',
  buy:'Купить',take:'Купить',install:'Поставить',scrap:'В скупку',list:'На барахолку',haggle:'Торговаться',all:'Все',
- mHint:'Б/у дешевле на 30–50%, но примерно каждая пятая деталь не работает. Узнаешь только на тесте. С продавцом можно поторговаться один раз.',
+ mHint:'Б/у дешевле на 25–55%. Работает деталь или нет — дело случая: у каждого продавца свой риск, и чем подозрительно дешевле, тем чаще попадается брак. Узнаешь только на тесте. Поторговаться можно один раз.',
  mEmpty:'Все объявления разобрали. Завтра будут новые',iEmpty:'Склад пуст. Купи детали в магазине или на барахолке',
  myAds:'Мои объявления',adNote:'Покупатель найдётся в один из следующих дней',unlist:'Снять',listed:'Выставил {n} за {m}. Ждём покупателя',adSold:'На барахолке купили {n} за {m}',
  hagOk:'{s} уступил: теперь {m}',hagNo:'{s} обиделся и поднял цену до {m}',minPts:'от {n} очков',budget:'бюджет до {m}',wantsRgb:'хочет RGB',sellFor:'Продать за {m}',weak:'Сборка слабовата',buildFirst:'Сначала собери и протестируй ПК',
@@ -375,13 +428,15 @@ ru:{rep:'Репутация',day:'День',test:'Запустить тест',c
  xpHow:'Опыт: тест +20, продажа ПК +50, покупка на барахолке +5, удачный торг +5, продажа объявления +10, новый день +10',
  donate:'Донат',packs:['Мешок денег','Сейф','Банк'],repR:'+{n} репутации',
  payT:'Оплата Telegram Stars',payTxt:'Настоящая оплата заработает, когда игра запущена как Mini App в вашем боте: сервер бота создаёт счёт в Stars, а игра открывает его. Сейчас это прототип, поэтому покупку можно включить в демо-режиме, чтобы проверить, как всё работает.',
- payDemo:'Включить (демо)',cancel:'Отмена',vipGot:'VIP-пропуск активирован! Награды VIP открыты',packGot:'Зачислено {m}',lvlUp:'Новый уровень пропуска: {n}! Забери награду',claimed:'Получено: {r}',claimedN:'Наград получено: {n}',startB:'Стартовый бонус: {m}',exclusive:'эксклюзив',payWait:'Оплата прошла, начисляем награду…',payFail:'Оплата не прошла',payErr:'Не удалось связаться с сервером оплаты, попробуйте позже',needSales:'Продай ещё {n} ПК, чтобы закончить день',daySales:'Продажи за день',top:'Рейтинг',top100:'Топ-100',byMoney:'Капитал',bySold:'Продано ПК',byBest:'Бенчмарк',you:'Вы',pcs:'ПК',pts2:'очк.',lbDemo:'Пока это демо-рейтинг с примерами игроков, ваши результаты настоящие. Общий топ заработает, когда игра подключена к серверу бота.',outTop:'Вы на {n} месте',settings:'Настройки',currency:'Валюта',language:'Язык',rewards:'Награды',vipInfo:'Что даёт VIP',
+ payDemo:'Включить (демо)',cancel:'Отмена',vipGot:'VIP-пропуск активирован! Награды VIP открыты',packGot:'Зачислено {m}',lvlUp:'Новый уровень пропуска: {n}! Забери награду',claimed:'Получено: {r}',claimedN:'Наград получено: {n}',startB:'Стартовый бонус: {m}',exclusive:'эксклюзив',payWait:'Оплата прошла, начисляем награду…',dualNo:'Вторая видеокарта: нужна топовая плата (X570, X670E, Z790…) и процессор от силы 40. Видеокарта заменена.',dualOk:'Вторая видеокарта установлена! Мощность растёт',gpu2:'Вторая видеокарта',
+ soldPc2:'{c} забрал ПК за {m}. Прибыль {p}',newReview:'Новый отзыв',revRepUp:'Репутация +{n}',revRepDown:'Репутация −{n}',revRep0:'Репутация без изменений',myRating:'Ваш рейтинг',revCount:'Отзывов: {n}',reviews:'Отзывы клиентов',
+ searchPh:'Поиск: RTX 4060, AM5, 650…',sPrice:'Цена ↑',sPriceD:'Цена ↓',sPow:'Сила ↓',sW:'Ватты ↑',sWD:'Ватты ↓',nothing:'Ничего не найдено',partsT:'Детали в корпусе',noParts:'В корпусе пока пусто',remove1:'Снять',clearAll:'Снять всё на склад',payFail:'Оплата не прошла',payErr:'Не удалось связаться с сервером оплаты, попробуйте позже',nyT:'Новогоднее оформление',nySnow:'Снег',nyAmt:'Количество снега',nySize:'Размер снежинок',nyGar:'Гирлянда',nyMode:'Свет гирлянды',nyPal:'Цвета гирлянды',on:'Вкл',off:'Выкл',low:'Мало',mid:'Средне',high:'Много',small:'Мелкий',medium:'Средний',large:'Крупный',mBlink:'Мигает',mChase:'Бегущий',mSteady:'Горит',pMulti:'Разноцв.',pWarm:'Тёплые',pCold:'Холодные',needSales:'Продай ещё {n} ПК, чтобы закончить день',daySales:'Продажи за день',top:'Рейтинг',byFarm:'Ферма',byRate:'Звёзды',lbFarmHint:'Сколько игрок заработал на ферме за этот месяц. Каждый месяц счёт начинается заново.',lbRateHint:'Средняя оценка клиентов. В рейтинг попадают игроки с 3+ отзывами.',cliPerDay:'Клиентов в день: {n}',moreCli0:'Продай 3 ПК, чтобы получить первые оценки. Чем выше рейтинг, тем больше клиентов.',moreCli:'Подними рейтинг до ★ {s}, и клиентов станет больше.',lbTgOnly:'Общий рейтинг работает в Telegram: откройте игру через бота @GarNexPC_bot.',lbLoad:'Загружаем рейтинг…',lbErr:'Не удалось загрузить рейтинг. Попробуйте позже.',lbEmpty:'Пока здесь никого нет. Станьте первым!',lbNo:'Вы ещё не в рейтинге',lbReal:'Только настоящие игроки бота. Всего игроков: {n}. Обновляется раз в пару минут.',top100:'Топ-100',byMoney:'Капитал',bySold:'Продажи',byBest:'Бенчмарк',you:'Вы',pcs:'ПК',pts2:'очк.',lbDemo:'Пока это демо-рейтинг с примерами игроков, ваши результаты настоящие. Общий топ заработает, когда игра подключена к серверу бота.',outTop:'Вы на {n} месте',settings:'Настройки',currency:'Валюта',language:'Язык',rewards:'Награды',vipInfo:'Что даёт VIP',
  farm:'Ферма',farmT:'Майнинг-ферма',hash:'Хешрейт',perH:'в час',wallet:'Кошелёк фермы',cap:'копит до {n} ч',collect:'Забрать {m}',putFarm:'Поставить текущий ПК на ферму',needTested:'Собери и протестируй ПК, потом его можно поставить на ферму',
  noSlot:'Нет свободных слотов. Купи ещё слот',onFarm:'ПК поставлен на ферму: {h} MH/s',slotFree:'Свободный слот',buySlot:'Купить слот за {m}',slotBought:'Новый слот фермы!',remove:'Разобрать',removed:'Риг разобран, детали на складе',
  farmHint:'Любой протестированный ПК можно оставить себе и майнить. Чем мощнее видеокарта, тем больше доход. Ферма работает, даже когда игра закрыта, но кошелёк копит ограниченное время.',
- collected:'С фермы получено {m}',boostOn:'Ускорение ×2 до {d}',slotR:'+1 слот фермы',
- dVip:'VIP-пропуск сезона',dVipS:'Все VIP-награды и бонусы',dSlot:'Слот фермы',dSlotS:'+1 место для майнинг-рига',dBoost:'Ускоритель майнинга',dBoostS:'×2 к доходу фермы на 24 часа',boostGot:'Майнинг ускорен ×2 на 24 часа!',maxSlots:'Максимум слотов'},
-en:{rep:'Reputation',day:'Day',test:'Run test',clear:'Move all to storage',hint:'Drag to spin the case. Tap a part in storage to install it, tap a part in the case to remove it.',sample:'Prototype: prices and exchange rates are approximate, balance is a draft.',
+ collected:'С фермы получено {m}',boostOn:'Ускорение Х2 до {d}',slotR:'+1 слот фермы',
+ dVip:'VIP-пропуск сезона',dVipS:'Все VIP-награды и бонусы',dSlot:'Слот фермы',dSlotS:'+1 место для майнинг-рига',dBoost:'Ускоритель майнинга',dBoostS:'Х2 к доходу фермы на 24 часа',boostGot:'Майнинг ускорен Х2 на 24 часа!',maxSlots:'Максимум слотов'},
+en:{rep:'Reputation',day:'Day',test:'Run test',clear:'Remove parts',hint:'Drag to spin the case 360°. Tap a part in storage to install it, tap a part in the case to remove it.',sample:'Prototype: prices and exchange rates are approximate, balance is a draft.',
  shop:'Shop',market:'Flea market',inv:'Storage',clients:'Clients',
  case:'Case',mb:'Motherboard',cpu:'CPU',cool:'Cooler',ram:'RAM',gpu:'Graphics card',ssd:'Storage drive',psu:'Power supply',noCase:'No case',
  pts:'benchmark points',installed:'parts installed',ready:'Ready',toTest:'to test',power:'Power',W:'W',invested:'Invested',missing:'Missing',
@@ -392,7 +447,7 @@ en:{rep:'Reputation',day:'Day',test:'Run test',clear:'Move all to storage',hint:
  newDay:'Day {d}. Workshop rent −{m}. New clients and listings',welcome:'Welcome to GarNexPC! Buy parts, build a PC and sell it to a client',needPart:'Part needed: {n}',
  cools:'Cools up to {n} W',force:'Power',bonus:'Bonus +',basic:'Basic case',used:'used',repN:'rep {n}',
  buy:'Buy',take:'Buy',install:'Install',scrap:'Scrap',list:'List for sale',haggle:'Haggle',all:'All',
- mHint:'Used parts are 30–50% cheaper, but about one in five is dead. You only find out in the test. You can haggle with each seller once.',
+ mHint:'Used parts are 25–55% cheaper. Whether a part works is pure luck: every seller has their own risk, and the cheaper it looks the more often it is dead. You only find out in the test. You can haggle once.',
  mEmpty:'All listings are gone. New ones tomorrow',iEmpty:'Storage is empty. Buy parts in the shop or at the flea market',
  myAds:'My listings',adNote:'A buyer will turn up in the coming days',unlist:'Remove',listed:'Listed {n} for {m}. Waiting for a buyer',adSold:'Sold {n} on the flea market for {m}',
  hagOk:'{s} gave in: now {m}',hagNo:'{s} got offended and raised the price to {m}',minPts:'min {n} pts',budget:'budget up to {m}',wantsRgb:'wants RGB',sellFor:'Sell for {m}',weak:'Build too weak',buildFirst:'Build and test a PC first',
@@ -404,26 +459,28 @@ en:{rep:'Reputation',day:'Day',test:'Run test',clear:'Move all to storage',hint:
  xpHow:'XP: test +20, PC sale +50, flea market buy +5, successful haggle +5, listing sold +10, new day +10',
  donate:'Top up',packs:['Bag of cash','Safe','Bank'],repR:'+{n} reputation',
  payT:'Telegram Stars payment',payTxt:'Real payments will work once the game runs as a Mini App in your bot: the bot server creates a Stars invoice and the game opens it. This is a prototype, so you can switch the purchase on in demo mode to see how it works.',
- payDemo:'Turn on (demo)',cancel:'Cancel',vipGot:'VIP pass activated! VIP rewards unlocked',packGot:'Added {m}',lvlUp:'Pass level {n}! Claim your reward',claimed:'Claimed: {r}',claimedN:'Rewards claimed: {n}',startB:'Starting bonus: {m}',exclusive:'exclusive',payWait:'Payment done, adding your reward…',payFail:'Payment failed',payErr:'Could not reach the payment server, try later',needSales:'Sell {n} more PC to finish the day',daySales:'Sales today',top:'Leaderboard',top100:'Top 100',byMoney:'Capital',bySold:'PCs sold',byBest:'Benchmark',you:'You',pcs:'PCs',pts2:'pts',lbDemo:'This is a demo leaderboard with sample players; your own stats are real. The shared top will work once the game is connected to the bot server.',outTop:'You are #{n}',settings:'Settings',currency:'Currency',language:'Language',rewards:'Rewards',vipInfo:'VIP perks',
+ payDemo:'Turn on (demo)',cancel:'Cancel',vipGot:'VIP pass activated! VIP rewards unlocked',packGot:'Added {m}',lvlUp:'Pass level {n}! Claim your reward',claimed:'Claimed: {r}',claimedN:'Rewards claimed: {n}',startB:'Starting bonus: {m}',exclusive:'exclusive',payWait:'Payment done, adding your reward…',dualNo:'Second GPU needs a top board (X570, X670E, Z790…) and a CPU with power 40+. GPU replaced.',dualOk:'Second GPU installed! Power goes up',gpu2:'Second GPU',
+ soldPc2:'{c} bought the PC for {m}. Profit {p}',newReview:'New review',revRepUp:'Reputation +{n}',revRepDown:'Reputation −{n}',revRep0:'Reputation unchanged',myRating:'Your rating',revCount:'Reviews: {n}',reviews:'Client reviews',
+ searchPh:'Search: RTX 4060, AM5, 650…',sPrice:'Price ↑',sPriceD:'Price ↓',sPow:'Power ↓',sW:'Watts ↑',sWD:'Watts ↓',nothing:'Nothing found',partsT:'Parts in the case',noParts:'The case is empty',remove1:'Remove',clearAll:'Move all to storage',payFail:'Payment failed',payErr:'Could not reach the payment server, try later',nyT:'New Year decor',nySnow:'Snow',nyAmt:'Snow amount',nySize:'Snowflake size',nyGar:'Garland',nyMode:'Garland lights',nyPal:'Garland colors',on:'On',off:'Off',low:'Light',mid:'Medium',high:'Heavy',small:'Small',medium:'Medium',large:'Large',mBlink:'Blink',mChase:'Chase',mSteady:'Steady',pMulti:'Multi',pWarm:'Warm',pCold:'Cold',needSales:'Sell {n} more PC to finish the day',daySales:'Sales today',top:'Leaderboard',byFarm:'Farm',byRate:'Stars',lbFarmHint:'How much a player earned on the farm this month. The count restarts every month.',lbRateHint:'Average client rating. Players with 3+ reviews are ranked.',cliPerDay:'Clients per day: {n}',moreCli0:'Sell 3 PCs to get your first ratings. Higher rating brings more clients.',moreCli:'Raise your rating to ★ {s} to get more clients.',lbTgOnly:'The shared leaderboard works in Telegram: open the game via @GarNexPC_bot.',lbLoad:'Loading leaderboard…',lbErr:'Could not load the leaderboard. Try later.',lbEmpty:'Nobody here yet. Be the first!',lbNo:'You are not ranked yet',lbReal:'Real bot players only. Players total: {n}. Updates every couple of minutes.',top100:'Top 100',byMoney:'Capital',bySold:'Sales',byBest:'Benchmark',you:'You',pcs:'PCs',pts2:'pts',lbDemo:'This is a demo leaderboard with sample players; your own stats are real. The shared top will work once the game is connected to the bot server.',outTop:'You are #{n}',settings:'Settings',currency:'Currency',language:'Language',rewards:'Rewards',vipInfo:'VIP perks',
  farm:'Farm',farmT:'Mining farm',hash:'Hashrate',perH:'per hour',wallet:'Farm wallet',cap:'fills for up to {n} h',collect:'Collect {m}',putFarm:'Put current PC on the farm',needTested:'Build and test a PC, then you can put it on the farm',
  noSlot:'No free slots. Buy another slot',onFarm:'PC added to the farm: {h} MH/s',slotFree:'Free slot',buySlot:'Buy a slot for {m}',slotBought:'New farm slot!',remove:'Dismantle',removed:'Rig dismantled, parts are in storage',
  farmHint:'Keep any tested PC for yourself and mine. The stronger the graphics card, the more it earns. The farm works even while the game is closed, but the wallet only fills for a limited time.',
  collected:'Collected {m} from the farm',boostOn:'×2 boost until {d}',slotR:'+1 farm slot',
- dVip:'Season VIP pass',dVipS:'All VIP rewards and perks',dSlot:'Farm slot',dSlotS:'+1 place for a mining rig',dBoost:'Mining booster',dBoostS:'×2 farm income for 24 hours',boostGot:'Mining boosted ×2 for 24 hours!',maxSlots:'Max slots'}
+ dVip:'Season VIP pass',dVipS:'All VIP rewards and perks',dSlot:'Farm slot',dSlotS:'+1 place for a mining rig',dBoost:'Mining booster',dBoostS:'X2 farm income for 24 hours',boostGot:'Mining boosted ×2 for 24 hours!',maxSlots:'Max slots'}
 };
 const CUR={KZT:{s:'₸',r:1},RUB:{s:'₽',r:6.4},USD:{s:'$',r:515}};
-const START=192000;const MAXS0=4;
+const START=128000;const MAXS0=4;
 const fresh=()=>({money:START,xp:0,pf:[],pv:[],vip:false,rep:0,day:1,uid:0,inv:[],build:{},tested:false,score:0,clients:[],market:[],ads:[],sold:0,cur:'RUB',lang:'ru'});
 let S;
 try{S=JSON.parse(localStorage.getItem('garnex1'))}catch(e){}
 if(!S||!S.build)S=fresh();
-S.cur=S.cur||'KZT';S.lang=S.lang||'ru';S.ads=S.ads||[];S.xp=S.xp||0;S.pf=S.pf||[];S.pv=S.pv||[];S.farm=S.farm||{slots:2,rigs:[],last:Date.now(),bank:0,boost:0};if(S.farm.slots>MAXS0)S.farm.slots=MAXS0;while(S.farm.rigs.length>S.farm.slots){S.farm.rigs.pop().parts.forEach(p=>S.inv.push(p))}
+S.cur=S.cur||'KZT';S.lang=S.lang||'ru';S.ads=S.ads||[];S.xp=S.xp||0;S.reviews=S.reviews||[];S.ny=Object.assign({snow:matchMedia('(prefers-reduced-motion: reduce)').matches?0:1,amt:'mid',size:'m',gar:1,mode:'blink',pal:'multi'},S.ny||{});S.pf=S.pf||[];S.pv=S.pv||[];S.farm=S.farm||{slots:2,rigs:[],last:Date.now(),bank:0,boost:0};if(S.farm.slots>MAXS0)S.farm.slots=MAXS0;while(S.farm.rigs.length>S.farm.slots){S.farm.rigs.pop().parts.forEach(p=>S.inv.push(p))}
 const t=(k,v)=>{let s=(L[S.lang]||L.ru)[k];if(s==null)s=L.ru[k]!=null?L.ru[k]:k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
 const loc=()=>S.lang==='en'?'en-US':'ru-RU';
 const num=n=>Math.round(n).toLocaleString(loc());
 const fmt=n=>{const c=CUR[S.cur],v=n/c.r,r=Math.abs(v)>=100?Math.round(v):Math.round(v*10)/10;return S.cur==='USD'?(v<0?'−$':'$')+Math.abs(r).toLocaleString('en-US'):(v<0?'−':'')+Math.abs(r).toLocaleString(loc())+' '+c.s};
 const catN=c=>t(c);
-const pn=p=>S.lang==='en'?p.n.replace('Боксовый кулер','Stock cooler').replace(/ ГБ/g,' GB').replace(/ ТБ/g,' TB'):p.n;
+const pn=p=>S.lang==='en'?p.n.replace('Боксовый кулер','Stock cooler').replace('(открытый)','(open frame)').replace(/ ГБ/g,' GB').replace(/ ТБ/g,' TB'):p.n;
 const sn=p=>S.lang==='en'?String(p.sh||'').replace(/ ГБ/g,' GB').replace(/ ТБ/g,' TB'):p.sh;
 const gN=g=>g==='до 500 Вт'?t('w1'):g==='500–750 Вт'?t('w2'):g==='от 850 Вт'?t('w3'):t(g);
 
@@ -435,8 +492,8 @@ const NICK=[['Барыга_Вася','Vasya_Deals'],['ЖелезоМаркет',
 const NOTES=[['Торг уместен','Open to offers'],['Работала у брата, всё ок','Used by my brother, all good'],['Продаю, т.к. обновился','Selling because I upgraded'],['Майнинга не было (честно)','Never mined on it (honest)'],['Срочно, нужны деньги','Urgent, need cash'],['Без коробки','No box'],['Пару раз включал','Turned it on a couple of times'],['Отдам быстро','Quick sale'],['Тесты не делал','Haven’t tested it'],['Из рабочего ПК','Pulled from a working PC']];
 const person=(x)=>{const a=x.nl==='kz'?KZ:RU;const n=a[x.ni%a.length][S.lang==='en'?1:0];return n+' '+INI[x.ii%INI.length][S.lang==='en'?1:0]+'.'};
 const KINDS=[
- {t:1,S:2000,B:[130,170],rep:3,k:['Офисный ПК','Office PC'],lines:[['Нужен компьютер для бухгалтерии, без наворотов.','Need a PC for accounting, nothing fancy.'],['Маме для работы и сериалов, главное чтобы не тормозил.','For my mom: work and TV shows, just no lag.']]},
- {t:1,S:2500,B:[150,190],rep:3,k:['Школьнику','For a schoolkid'],lines:[['Сыну на Minecraft и Roblox, чтобы не лагало.','For my son: Minecraft and Roblox without lag.'],['На уроки и немного поиграть.','For homework and a bit of gaming.']]},
+ {t:1,S:2000,B:[150,190],rep:3,k:['Офисный ПК','Office PC'],lines:[['Нужен компьютер для бухгалтерии, без наворотов.','Need a PC for accounting, nothing fancy.'],['Маме для работы и сериалов, главное чтобы не тормозил.','For my mom: work and TV shows, just no lag.']]},
+ {t:1,S:2500,B:[170,210],rep:3,k:['Школьнику','For a schoolkid'],lines:[['Сыну на Minecraft и Roblox, чтобы не лагало.','For my son: Minecraft and Roblox without lag.'],['На уроки и немного поиграть.','For homework and a bit of gaming.']]},
  {t:1,S:4000,B:[200,250],rep:4,k:['Бюджетный игровой','Budget gaming'],lines:[['Собери недорого, но чтобы игры тянул. Говорят, Xeon на X99 норм.','Build it cheap but able to game. I hear Xeon on X99 is decent.'],['Денег мало, а в CS2 поиграть хочется.','Low budget, but I want to play CS2.']]},
  {t:1,S:5000,B:[260,320],rep:4,k:['Для учёбы и игр','Study and games'],lines:[['Хочу играть в Доту и CS на высоких.','Want to play Dota and CS on high.'],['Сыну на учёбу, но он ещё и в игры будет.','For my son’s studies, but he’ll game too.']]},
  {t:2,S:9000,B:[450,530],rep:6,k:['Игровой средний','Mid-range gaming'],lines:[['Нужен нормальный ПК под новые игры в 1080p.','Need a solid PC for new games at 1080p.'],['Хочу GTA V и Warzone на высоких без лагов.','GTA V and Warzone on high, no lag.']]},
@@ -454,30 +511,58 @@ const ESC=s=>String(s);
 const save=()=>{try{localStorage.setItem('garnex1',JSON.stringify(S))}catch(e){}};
 const unlocked=x=>S.rep>=UNLOCK[x-1];
 const haptic=(k='light')=>{try{const h=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.HapticFeedback;if(h)h.impactOccurred(k);else if(navigator.vibrate)navigator.vibrate(k==='heavy'?40:12)}catch(e){}};
+const ramGB=p=>{const m=p.n.match(/(\d+)×(\d+)\s*ГБ/);if(m)return +m[1]*+m[2];const n=p.n.match(/(\d+)\s*ГБ/);return n?+n[1]:0};
+const PREFS={
+ nv:{ru:'хочет NVIDIA',en:'wants NVIDIA',ok:()=>{const g=bp('gpu');return g&&g.g!=='Radeon'},bad:['Я просил NVIDIA, а вы поставили Radeon 😤','I asked for NVIDIA and you put in a Radeon 😤']},
+ amdg:{ru:'хочет Radeon',en:'wants Radeon',ok:()=>{const g=bp('gpu');return g&&g.g==='Radeon'},bad:['Хотел Radeon, а тут NVIDIA. Не то, что просил.','I wanted a Radeon, got NVIDIA. Not what I asked for.']},
+ intel:{ru:'хочет Intel',en:'wants Intel',ok:()=>{const c=bp('cpu');return c&&c.g!=='Ryzen'},bad:['Просил процессор Intel, а стоит Ryzen.','I asked for an Intel CPU, there is a Ryzen.']},
+ amdc:{ru:'хочет Ryzen',en:'wants Ryzen',ok:()=>{const c=bp('cpu');return c&&c.g==='Ryzen'},bad:['Хотел Ryzen, а вы поставили Intel 🙄','Wanted a Ryzen, you gave me Intel 🙄']},
+ aio:{ru:'хочет водянку',en:'wants liquid cooling',ok:()=>{const c=bp('cool');return c&&c.aio},bad:['Где водянка? Я же просил водяное охлаждение.','Where is the AIO? I asked for liquid cooling.']},
+ nvme:{ru:'хочет NVMe',en:'wants NVMe',ok:()=>{const d=bp('ssd');return d&&d.g==='NVMe'},bad:['Поставили медленный диск, а я хотел NVMe.','You used a slow drive, I wanted NVMe.']},
+ ram16:{ru:'ОЗУ от 16 ГБ',en:'16 GB+ RAM',ok:()=>{const r=bp('ram');return r&&ramGB(r)>=16},bad:['Памяти маловато, просил минимум 16 ГБ.','Not enough RAM, I asked for at least 16 GB.']},
+ ram32:{ru:'ОЗУ от 32 ГБ',en:'32 GB+ RAM',ok:()=>{const r=bp('ram');return r&&ramGB(r)>=32},bad:['Просил 32 ГБ оперативки, а тут меньше.','I asked for 32 GB of RAM, this has less.']},
+ rgbw:{ru:'хочет RGB',en:'wants RGB',ok:()=>rgbCount()>0,bad:['Хотелось бы подсветки, а ПК совсем без RGB.','Wanted some lighting, but the PC has no RGB at all.']},
+ dual:{ru:'2 видеокарты',en:'2 GPUs',ok:()=>!!B().gpu2,bad:['Нужно было две видеокарты, а стоит одна.','I needed two GPUs, there is only one.']}
+};
+const PREF_POOL=[['nv','amdg'],['intel','amdc'],['aio'],['nvme'],['ram16','ram32'],['rgbw']];
+function genPrefs(k){
+  const out=[];const n=Math.random()<.3?0:Math.random()<.6?1:2;
+  const pool=PREF_POOL.slice().sort(()=>Math.random()-.5);
+  for(const grp of pool){if(out.length>=n)break;let c=pick(grp);if(c==='ram32'&&k.t<2)c='ram16';if(c==='aio'&&k.t<2)continue;if(c==='rgbw'&&k.rgb)continue;out.push(c)}
+  if(k.t>=4&&Math.random()<.35)out.push('dual');
+  return out;
+}
+const clientsCount=()=>{const r=S.reviews.length,a=avgRating();if(r<3)return 2;return a>=4.5?6:a>=4?5:a>=3.5?4:a>=3?3:2};
+const nextTier=()=>{const r=S.reviews.length,a=avgRating();if(r<3)return {need:'3',rev:1};return a<3?{star:'3.0'}:a<3.5?{star:'3.5'}:a<4?{star:'4.0'}:a<4.5?{star:'4.5'}:null};
+const avgRating=()=>{const r=S.reviews;return r.length?r.reduce((a,x)=>a+x.s,0)/r.length:0};
 const who=()=>({nl:Math.random()<.75?'ru':'kz',ni:rnd(0,99),ii:rnd(0,99),col:pick(COLS)});
 
 function genClients(){
   const maxT=UNLOCK.filter(u=>S.rep>=u).length;
   const pool=KINDS.filter(k=>k.t<=maxT+1),now=KINDS.filter(k=>k.t<=maxT);
-  S.clients=Array.from({length:S.vip?7:5},(_,i)=>{const k=i<2?pick(now):pick(pool);return Object.assign(who(),{kind:KINDS.indexOf(k),B:rnd(k.B[0],k.B[1])*1000,li:rnd(0,k.lines.length-1)})});
+  const av=avgRating(),rf=av?Math.max(.85,Math.min(1.08,.94+.05*(av-3))):1;
+  S.clients=Array.from({length:clientsCount()+(S.vip?2:0)},(_,i)=>{const k=i<2?pick(now):pick(pool);return Object.assign(who(),{kind:KINDS.indexOf(k),B:Math.round(rnd(k.B[0],k.B[1])*850*rf/1000)*1000,li:rnd(0,k.lines.length-1),pr:genPrefs(k)})});
 }
 function genMarket(){
   const av=P.filter(p=>unlocked(p.t)&&!p.vip);
-  S.market=Array.from({length:10},()=>{const p=pick(av);return{id:p.id,price:Math.round(p.price*rnd(50,70)/100/500)*500,bad:Math.random()<.2,sel:rnd(0,99),note:rnd(0,99),hag:0}});
+  S.market=Array.from({length:10},()=>{const p=pick(av),risk=.05+Math.random()*.4,pct=Math.max(45,Math.min(75,Math.round(74-risk*45+rnd(-4,4))));return{id:p.id,price:Math.round(p.price*pct/100/500)*500,bad:Math.random()<risk,sel:rnd(0,99),note:rnd(0,99),hag:0}});
 }
-if(!S.clients.length||S.clients[0].ni===undefined)genClients();
+if(!S.clients.length||S.clients[0].ni===undefined||S.clients[0].pr===undefined)genClients();
 if(!S.market.length||S.market[0].sel===undefined)genMarket();
 
 const B=()=>S.build;
 const bp=c=>B()[c]?part(B()[c].id):null;
-function need(){const c=bp('cpu'),g=bp('gpu');return Math.round(((c?c.w:0)+(g?g.w:0)+60)*1.3)}
+function need(){const c=bp('cpu'),g=bp('gpu'),g2=bp('gpu2');return Math.round(((c?c.w:0)+(g?g.w:0)+(g2?g2.w:0)+60)*1.3)}
 function calc(){
   const c=bp('cpu'),g=bp('gpu');if(!c||!g)return 0;
-  const raw=ORDER.reduce((s,k)=>s+((bp(k)||{}).p||0),0);
-  const bal=Math.min(c.p,g.p)/Math.max(c.p,g.p);
+  const g2=bp('gpu2'),gp=g.p+(g2?g2.p*.6:0);
+  const raw=ORDER.reduce((s,k)=>s+((bp(k)||{}).p||0),0)+(g2?g2.p*.6:0);
+  const bal=Math.min(c.p,gp)/Math.max(c.p,gp);
   return Math.round(raw*100*(.75+.25*bal));
 }
-const rgbCount=()=>ORDER.filter(k=>bp(k)&&bp(k).rgb).length;
+const ALLK=[...ORDER,'gpu2'];
+const rgbCount=()=>ALLK.filter(k=>bp(k)&&bp(k).rgb).length;
+const canDual=()=>{const m=bp('mb'),c=bp('cpu');return m&&m.p>=3&&c&&c.p>=40};
 const missing=()=>ORDER.filter(k=>!B()[k]);
 
 let toastT;
@@ -518,7 +603,7 @@ function renderPanel(){
   if(S.tested)sc.innerHTML=`<b>${num(S.score)}</b><span>${t('pts')}</span>`;
   else{const m=missing();sc.innerHTML=m.length?`<b style="color:var(--mut)">${ORDER.length-m.length}/${ORDER.length}</b><span>${t('installed')}</span>`:`<b style="color:var(--mg)">${t('ready')}</b><span>${t('toTest')}</span>`}
   const u=bp('psu'),n=need(),m=missing();
-  const cost=ORDER.reduce((s,k)=>s+(B()[k]?(B()[k].cost||0):0),0);
+  const cost=ALLK.reduce((s,k)=>s+(B()[k]?(B()[k].cost||0):0),0);
   mt.innerHTML=`<span class="${u&&u.watt<n?'warn':''}">${t('power')}: ${n} / ${u?u.watt:'—'} ${t('W')}</span><span>${t('invested')}: ${fmt(cost)}</span>${rgbCount()?`<span>RGB: ${rgbCount()}</span>`:''}${m.length?`<span>${t('missing')}: ${m.map(catN).join(', ')}</span>`:''}`;
 }
 function renderStatic(){
@@ -526,39 +611,96 @@ function renderStatic(){
   document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
   document.querySelectorAll('[data-cur]').forEach(b=>b.classList.toggle('act',b.dataset.cur===S.cur));
   document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('act',b.dataset.lang===S.lang));
+  document.querySelectorAll('[data-ny]').forEach(b=>{const [k,v]=b.dataset.ny.split(':');b.classList.toggle('act',String(S.ny[k])===v)});
+  applyNY();
 }
 /* ---------- LEADERBOARD ---------- */
-let lbCat='money';
-const HANDLES=['Shadow','Neo','RTX_Bro','Volt','Cyber','Hasher','Frost','Byte','Overclock','Ryzen_Fan','Pixel','Turbo','GPU_Hunter','Kaspi_King','Dimon','Lexa','Tima','Nurik','Aru','Builder','Ded_Maxim','Silicon','Kernel','Watt'];
-function bots(cat){
-  let sd={money:11,sold:23,best:37}[cat];const rn=()=>(sd=(sd*9301+49297)%233280)/233280;
-  const top={money:60000000,sold:950,best:26500}[cat];
-  return Array.from({length:99},(_,i)=>{const r=rn(),hd=rn()<.45;const p={nl:rn()<.75?'ru':'kz',ni:Math.floor(rn()*99),ii:Math.floor(rn()*99),col:COLS[Math.floor(rn()*COLS.length)]};
-    const nick=hd?HANDLES[Math.floor(rn()*HANDLES.length)]+(rn()<.6?Math.floor(rn()*99):''):null;
-    return{nick,p,v:Math.max(1,Math.round(top*Math.exp(-i/(cat==='best'?60:cat==='sold'?17:14))*(1-r*.04)))}}).sort((a,b)=>b.v-a.v);
+let lbCat='money',lbData=null,lbAt=0,lbLoading=false,lbErr=false;
+const myHash=()=>S.farm.rigs.reduce((a,r)=>a+r.hash,0);
+const myStats=()=>{const fm=S.fm&&S.fm.m===monKey()?Math.floor(S.fm.v):0,a=avgRating();return{money:Math.floor(S.money),sold:S.sold||0,best:S.best||0,hash:myHash(),fm,fmm:monKey(),r:Math.round(a*10),rc:S.reviews.length}};
+const lbVal=(cat,v,x)=>cat==='money'||cat==='farm'?fmt(v):cat==='sold'?num(v)+' '+t('pcs'):cat==='rate'?'★ '+(v/10).toFixed(1).replace('.',S.lang==='en'?'.':',')+(x&&x.c?' ('+x.c+')':''):num(v)+' '+t('pts2');
+const lbCOL=['#22e3ff','#ff3da8','#5dffa8','#ffc46b','#b58cff'];
+function fetchTop(force){
+  if(!API()){return}
+  if(lbLoading||(!force&&lbData&&Date.now()-lbAt<60000))return;
+  lbLoading=true;lbErr=false;
+  fetch(API()+'/top').then(r=>r.json()).then(d=>{lbData=d;lbAt=Date.now()}).catch(()=>{lbErr=true}).finally(()=>{lbLoading=false;if(sheet==='shTop')renderSheet()});
 }
-const lbVal=(cat,v)=>cat==='money'?fmt(v):cat==='sold'?num(v)+' '+t('pcs'):num(v)+' '+t('pts2');
 function topView(){
-  const mine={money:Math.floor(S.money),sold:S.sold,best:S.best||0}[lbCat];
-  const ext=typeof window.GARNEX_LEADERBOARD==='function'&&window.GARNEX_LEADERBOARD(lbCat);
-  let list=(ext||bots(lbCat)).map(x=>({name:x.name||x.nick||person(x.p),col:(x.p&&x.p.col)||COLS[0],v:x.v}));
-  list.push({name:t('you'),col:'#22e3ff',v:mine,me:1});list.sort((a,b)=>b.v-a.v||(a.me?-1:1));
-  const myRank=list.findIndex(x=>x.me)+1;const top=list.slice(0,100);
-  let h=`<div class="segt">${[['money','byMoney'],['sold','bySold'],['best','byBest']].map(([k,l])=>`<button data-lb="${k}" class="${lbCat===k?'act':''}">${t(l)}</button>`).join('')}</div>`;
-  const pd=(x,n)=>x?`<div class="pd g${n}">${n===1?'<svg class="crown" width="28" height="20" viewBox="0 0 28 20" fill="currentColor"><path d="M2 18L0 4l8 6 6-10 6 10 8-6-2 14z"/></svg>':''}<div class="av" style="${x.me?'outline:3px solid var(--cy)':''}">${x.name[0]}<span class="md">${n}</span></div><b>${x.name}</b><small>${lbVal(lbCat,x.v)}</small><div class="base">${n}</div></div>`:'<div></div>';
+  const cats=[['money','byMoney'],['sold','bySold'],['best','byBest'],['farm','byFarm']];
+  if(lbCat==='rate')lbCat='money';
+  let h=`<div class="segt">${cats.map(([k,l])=>`<button data-lb="${k}" class="${lbCat===k?'act':''}">${t(l)}</button>`).join('')}</div>`;
+  const st=myStats(),mine={money:st.money,sold:st.sold,best:st.best,farm:st.fm,rate:st.rc>=3?st.r:0}[lbCat];
+  const tg=window.Telegram&&Telegram.WebApp,U=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user,myId=U?String(U.id):null;
+  if(!API()||!myId){return h+`<div class="empty" style="margin-top:14px">${t('lbTgOnly')}</div><div class="lr me" style="margin-top:10px"><span class="rk">—</span><span class="a" style="background:#22e3ff">${t('you')[0]}</span><span class="nm">${t('you')}</span><span class="vl">${lbVal(lbCat,mine)}</span></div>`}
+  fetchTop();
+  if(!lbData)return h+`<div class="empty" style="margin-top:14px">${lbErr?t('lbErr'):t('lbLoad')}</div>`;
+  let list=(lbData[lbCat]||[]).filter(x=>x.id!==myId).map((x,i)=>({name:x.n||'Игрок',col:lbCOL[(+x.id||i)%lbCOL.length],v:x.v,c:x.c}));
+  if(mine>0)list.push({name:t('you'),col:'#22e3ff',v:mine,me:1,c:st.rc});
+  list.sort((a,b)=>b.v-a.v||(a.me?-1:1));
+  const myRank=mine>0?list.findIndex(x=>x.me)+1:0,top=list.slice(0,100);
+  if(!top.length)return h+`<div class="empty" style="margin-top:14px">${t('lbEmpty')}</div>`;
+  const esc=x=>String(x).replace(/[<>&"]/g,'');
+  const pd=(x,n)=>x?`<div class="pd g${n}">${n===1?'<svg class="crown" width="28" height="20" viewBox="0 0 28 20" fill="currentColor"><path d="M2 18L0 4l8 6 6-10 6 10 8-6-2 14z"/></svg>':''}<div class="av" style="${x.me?'outline:3px solid var(--cy)':''}">${esc(x.name[0])}<span class="md">${n}</span></div><b>${esc(x.name)}</b><small>${lbVal(lbCat,x.v,x)}</small><div class="base">${n}</div></div>`:'<div></div>';
   h+=`<div class="pod">${pd(top[1],2)}${pd(top[0],1)}${pd(top[2],3)}</div><div class="lb">`;
-  h+=top.slice(3).map((x,i)=>`<div class="lr ${x.me?'me':''}"><span class="rk">${i+4}</span><span class="a" style="background:${x.col}">${x.name[0]}</span><span class="nm">${x.name}</span><span class="vl">${lbVal(lbCat,x.v)}</span></div>`).join('')+'</div>';
-  if(myRank>3)h+=`<div class="lr me mebar"><span class="rk">${myRank}</span><span class="a" style="background:#22e3ff">${t('you')[0]}</span><span class="nm">${myRank>100?t('outTop',{n:myRank}):t('you')}</span><span class="vl">${lbVal(lbCat,mine)}</span></div>`;
-  if(!ext)h+=`<p class="hint" style="margin-top:12px">${t('lbDemo')}</p>`;
+  h+=top.slice(3).map((x,i)=>`<div class="lr ${x.me?'me':''}"><span class="rk">${i+4}</span><span class="a" style="background:${x.col}">${esc(x.name[0])}</span><span class="nm">${esc(x.name)}</span><span class="vl">${lbVal(lbCat,x.v,x)}</span></div>`).join('')+'</div>';
+  if(myRank>3||!myRank)h+=`<div class="lr me mebar"><span class="rk">${myRank||'—'}</span><span class="a" style="background:#22e3ff">${t('you')[0]}</span><span class="nm">${!myRank?t('lbNo'):myRank>100?t('outTop',{n:myRank}):t('you')}</span><span class="vl">${lbVal(lbCat,mine,{c:st.rc})}</span></div>`;
+  if(lbCat==='farm')h+=`<p class="hint" style="margin-top:12px">${t('lbFarmHint')}</p>`;
+  if(lbCat==='rate')h+=`<p class="hint" style="margin-top:12px">${t('lbRateHint')}</p>`;
+  h+=`<p class="hint" style="margin-top:12px">${t('lbReal',{n:lbData.players||0})}</p>`;
   return h;
 }
+function buildView(){
+  const ks=ALLK.filter(k=>B()[k]);
+  if(!ks.length)return `<div class="empty">${t('noParts')}</div>`;
+  return '<div class="list">'+ks.map(k=>{const it=B()[k],p=part(it.id);return `<div class="item">${ico(p.c,bcol(p))}<div><h3>${pn(p)}${tags(p,it.used)}</h3><p>${k==='gpu2'?t('gpu2'):catN(k)}</p></div><div class="pr"><button class="btn alt" data-unc="${k}">${t('remove1')}</button></div></div>`}).join('')+`</div><button class="btn" data-unall="1" style="width:100%;margin-top:12px">${t('clearAll')}</button>`;
+}
+/* ---------- NEW YEAR ---------- */
+const PAL={multi:['#ff3b4e','#ffd24a','#3dff8a','#22c8ff','#ff5ad1','#ff9a3d'],warm:['#ffd27a','#ffb347','#ffe9b0','#ff9a3d'],cold:['#bfe9ff','#22c8ff','#7aa8ff','#e6f6ff','#b58cff']};
+let garKey='';
+function drawGarlands(){
+  document.querySelectorAll('.garland').forEach(el=>{
+    const w=Math.max(200,el.clientWidth||innerWidth),step=w<500?30:38,n=Math.floor(w/step)+1,cols=PAL[S.ny.pal]||PAL.multi;
+    let path=`M0 6`;for(let i=0;i<n;i++){const x0=i*step,x1=x0+step;path+=` Q${x0+step/2} 20 ${x1} 6`}
+    let bulbs='';for(let i=0;i<n;i++){const x=i*step+step/2,y=13,c=cols[i%cols.length];
+      bulbs+=`<g class="bl k${i%3}"><rect x="${x-2.5}" y="${y-3}" width="5" height="4" rx="1" fill="#2a3a2a"/><ellipse cx="${x}" cy="${y+6}" rx="4.6" ry="6.5" fill="${c}" filter="url(#gw)"/><ellipse cx="${x-1.5}" cy="${y+4}" rx="1.4" ry="2.2" fill="#fff" opacity=".7"/></g>`}
+    el.innerHTML=`<svg viewBox="0 0 ${w} 30" preserveAspectRatio="none" width="${w}"><defs><filter id="gw" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="${path}" fill="none" stroke="#1d4a2e" stroke-width="2.2"/>${bulbs}</svg>`;
+  });
+}
+const snowCv=document.getElementById('snow'),snowCtx=snowCv.getContext('2d');let flakes=[],snowRaf=0,snowLast=0;
+function snowSetup(){
+  const dpr=Math.min(2,devicePixelRatio||1);snowCv.width=innerWidth*dpr;snowCv.height=innerHeight*dpr;snowCtx.setTransform(dpr,0,0,dpr,0,0);
+  const base={low:35,mid:85,high:180}[S.ny.amt]||85,n=Math.round(base*Math.max(.6,Math.min(2.2,innerWidth*innerHeight/(390*844))));
+  const sz={s:[.8,2],m:[1.4,3.2],l:[2.4,4.8]}[S.ny.size]||[1.4,3.2];
+  flakes=Array.from({length:n},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:sz[0]+Math.random()*(sz[1]-sz[0]),v:.35+Math.random()*.9,a:Math.random()*6.28,o:.45+Math.random()*.5}));
+}
+function snowFrame(tm){
+  snowRaf=requestAnimationFrame(snowFrame);if(document.hidden)return;
+  const dt=Math.min(50,tm-(snowLast||tm));snowLast=tm;const k=dt/16.7,W=innerWidth,H=innerHeight;
+  snowCtx.clearRect(0,0,W,H);snowCtx.fillStyle='#fff';
+  for(const f of flakes){f.y+=f.v*(.6+f.r*.25)*k;f.a+=.01*k;f.x+=Math.sin(f.a)*.35*k;
+    if(f.y>H+6){f.y=-6;f.x=Math.random()*W}if(f.x>W+6)f.x=-6;if(f.x<-6)f.x=W+6;
+    snowCtx.globalAlpha=f.o;snowCtx.beginPath();snowCtx.arc(f.x,f.y,f.r,0,6.283);snowCtx.fill();
+    if(f.r>3.5){snowCtx.globalAlpha=f.o*.12;snowCtx.beginPath();snowCtx.arc(f.x,f.y,f.r*1.6,0,6.283);snowCtx.fill()}}
+  snowCtx.globalAlpha=1;
+}
+function applyNY(){
+  const key=JSON.stringify(S.ny);if(key===garKey)return;garKey=key;
+  document.querySelectorAll('.garland').forEach(el=>{el.hidden=!+S.ny.gar;el.classList.toggle('blink',S.ny.mode==='blink');el.classList.toggle('chase',S.ny.mode==='chase')});
+  document.querySelector('header').style.paddingTop=+S.ny.gar?'22px':'';
+  if(+S.ny.gar)drawGarlands();
+  if(+S.ny.snow){snowCv.hidden=false;snowSetup();if(!snowRaf)snowRaf=requestAnimationFrame(snowFrame)}
+  else{snowCv.hidden=true;if(snowRaf){cancelAnimationFrame(snowRaf);snowRaf=0}snowCtx.clearRect(0,0,snowCv.width,snowCv.height)}
+}
+addEventListener('resize',()=>{if(+S.ny.snow)snowSetup();if(+S.ny.gar)drawGarlands()});
 let sheet=null;
-function openSheet(id){sheet=id;['shPass','shDon','shSet','shTop','shAdm'].forEach(x=>document.getElementById(x).hidden=x!==id);document.body.style.overflow=id?'hidden':'';renderSheet()}
-function renderSheet(){if(sheet==='shPass'){const b=document.getElementById('passBody'),st=b.scrollTop;b.innerHTML=passView();b.scrollTop=st}if(sheet==='shDon')document.getElementById('donBody').innerHTML=donView();if(sheet==='shTop')document.getElementById('topBody').innerHTML=topView();if(sheet==='shAdm'){const q=document.getElementById('admQ'),qv=q?q.value:'';document.getElementById('admBody').innerHTML=admView();const q2=document.getElementById('admQ');if(q2)q2.value=qv}}
+function openSheet(id){sheet=id;['shPass','shDon','shSet','shTop','shAdm','shBuild'].forEach(x=>document.getElementById(x).hidden=x!==id);document.body.style.overflow=id?'hidden':'';renderSheet()}
+function renderSheet(){if(sheet==='shPass'){const b=document.getElementById('passBody'),st=b.scrollTop;b.innerHTML=passView();b.scrollTop=st}if(sheet==='shDon')document.getElementById('donBody').innerHTML=donView();if(sheet==='shTop')document.getElementById('topBody').innerHTML=topView();if(sheet==='shBuild')document.getElementById('buildBody').innerHTML=buildView();if(sheet==='shAdm'){const q=document.getElementById('admQ'),qv=q?q.value:'';document.getElementById('admBody').innerHTML=admView();const q2=document.getElementById('admQ');if(q2)q2.value=qv}}
 function render(){
   renderStatic();
   document.getElementById('hMoney').textContent=fmt(S.money);
   document.getElementById('hRep').textContent=S.rep;
+  {const a=avgRating();document.getElementById('hRate').textContent='★ '+(a?a.toFixed(1).replace('.',S.lang==='en'?'.':','):'—');}
   document.getElementById('hDay').textContent=S.day;
   if(R3)R3.update(popC);else document.getElementById('rig').innerHTML=rig();popC=null;
   renderPanel();renderTabs();renderView();renderSheet();save();
@@ -577,7 +719,7 @@ function haggle(i){const m=S.market[i];if(m.hag)return;
 function listAd(uid){const i=S.inv.findIndex(x=>x.uid===uid);const it=S.inv[i];const p=part(it.id);
   const price=Math.round(p.price*(it.used?.55:.75)/500)*500;S.inv.splice(i,1);S.ads.push({it,price});toast(t('listed',{n:pn(p),m:fmt(price)}));render()}
 function unlist(i){S.inv.push(S.ads[i].it);S.ads.splice(i,1);render()}
-const ONMB=['cpu','cool','ram','gpu','ssd'];
+const ONMB=['cpu','cool','ram','gpu','gpu2','ssd'];
 function install(uid){
   const i=S.inv.findIndex(x=>x.uid===uid);const it=S.inv[i];const p=part(it.id);const c=p.c;
   if(ONMB.includes(c)&&!B().mb)return toast(t('needMb'),'bad');
@@ -585,16 +727,18 @@ function install(uid){
   if(c==='mb'&&bp('cpu')&&bp('cpu').s!==p.s)return toast(t('sockMb',{n:bp('cpu').n}),'bad');
   if(c==='ram'&&bp('mb').d!==p.d)return toast(t('ramBad',{a:bp('mb').d,b:p.d}),'bad');
   if(c==='mb'&&bp('ram')&&bp('ram').d!==p.d)return toast(t('mbRam',{a:p.d,b:bp('ram').d}),'bad');
+  let slot=c;
+  if(c==='gpu'&&B().gpu&&!B().gpu2){if(canDual())slot='gpu2';else toast(t('dualNo'))}
   S.inv.splice(i,1);
-  if(B()[c])S.inv.push(B()[c]);
-  B()[c]=it;S.tested=false;popC=c;haptic('medium');render();
+  if(B()[slot])S.inv.push(B()[slot]);
+  B()[slot]=it;S.tested=false;popC=slot;haptic('medium');if(slot==='gpu2')toast(t('dualOk'),'win');render();
 }
 function uninstall(c){
   if(!B()[c])return;
   if(c==='mb')ONMB.forEach(k=>{if(B()[k]){S.inv.push(B()[k]);delete B()[k]}});
   S.inv.push(B()[c]);delete B()[c];S.tested=false;haptic();render();
 }
-function clearAll(){ORDER.forEach(k=>{if(B()[k]){S.inv.push(B()[k]);delete B()[k]}});S.tested=false;render()}
+function clearAll(){ALLK.forEach(k=>{if(B()[k]){S.inv.push(B()[k]);delete B()[k]}});S.tested=false;render()}
 function sellPart(uid){
   const i=S.inv.findIndex(x=>x.uid===uid);const it=S.inv[i];const p=part(it.id);
   const v=Math.round(p.price*(it.used?.35:.5)/500)*500;S.money+=v;S.inv.splice(i,1);toast(t('scrapped',{m:fmt(v)}));render();
@@ -610,7 +754,7 @@ function test(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>fill.style.width='100%'));
   setTimeout(()=>{
     running=false;bar.hidden=true;document.getElementById('bTest').disabled=false;
-    const bad=ORDER.find(k=>B()[k]&&B()[k].bad);
+    const bad=ALLK.find(k=>B()[k]&&B()[k].bad);
     if(bad){const n=pn(bp(bad));delete B()[bad];haptic('heavy');toast(t('fail',{n}),'bad');render();return}
     S.tested=true;S.score=calc();S.best=Math.max(S.best||0,S.score);addXP(20);haptic('heavy');toast(t('ok',{n:num(S.score)}),'win');render();
   },1600);
@@ -619,15 +763,42 @@ function offer(c){
   const k=KINDS[c.kind];if(!S.tested||S.score<k.S)return 0;
   let v=c.B*(.85+.15*Math.min(1,S.score/(k.S*1.3)));
   if(k.rgb)v=rgbCount()?v+15000:v*.9;
+  (c.pr||[]).forEach(p=>{if(!PREFS[p].ok())v*=.9});
   if(S.vip)v*=1.1;
   return Math.round(v/1000)*1000;
 }
+const GOOD=[['Летает! Всё как хотел, спасибо 🔥','It flies! Exactly what I wanted, thanks 🔥'],['Отличная сборка, тихая и мощная. Буду советовать друзьям.','Great build, quiet and powerful. Will recommend to friends.'],['Собрали быстро и аккуратно, кабели уложены 👍','Built fast and neat, cables tidy 👍'],['Всё работает идеально, мастер своего дела!','Everything works perfectly, a true pro!']];
+const MID=[['Нормально, но ожидал чуть мощнее.','Okay, but I expected a bit more power.'],['Работает, но впритык по производительности.','It works, but performance is just barely enough.'],['В целом неплохо, есть к чему придраться.','Not bad overall, a few things to nitpick.']];
+const BADR=[['Совсем не то, что я заказывал. Разочарован.','Not at all what I ordered. Disappointed.'],['Больше к вам не приду.','I will not come back.']];
+function rateSale(c){
+  const k=KINDS[c.kind];let s=5;const notes=[];
+  (c.pr||[]).forEach(p=>{if(!PREFS[p].ok()){s-=1.5;notes.push(PREFS[p].bad)}});
+  if(k.rgb&&!rgbCount()){s-=1;notes.push(PREFS.rgbw.bad)}
+  const m=S.score/k.S;if(m<1.1){s-=1;notes.push(pick(MID))}else if(m<1.3)s-=.5;
+  s+=pick([-.5,0,0,0,.5]);s=Math.max(1,Math.min(5,Math.round(s*2)/2));
+  if(!notes.length)notes.push(s>=4.5?pick(GOOD):pick(MID));
+  if(s<=2)notes.push(pick(BADR));
+  return{s,txt:[notes.slice(0,2).map(n=>n[0]).join(' '),notes.slice(0,2).map(n=>n[1]).join(' ')]};
+}
+const starStr=v=>{let o='';for(let i=1;i<=5;i++)o+=v>=i?'<i class="st f"></i>':v>=i-.5?'<i class="st h"></i>':'<i class="st"></i>';return `<span class="stars">${o}</span>`};
+function showReview(r){
+  document.getElementById('revWho').textContent=r.n+' · '+KINDS[r.k].k[S.lang==='en'?1:0];
+  document.getElementById('revStars').innerHTML=starStr(r.s)+`<b>${String(r.s).replace('.',S.lang==='en'?'.':',')}</b>`;
+  document.getElementById('revTxt').textContent='«'+r.t[S.lang==='en'?1:0]+'»';
+  document.getElementById('revRep').textContent=r.rep>0?t('revRepUp',{n:r.rep}):r.rep<0?t('revRepDown',{n:-r.rep}):t('revRep0');
+  document.getElementById('revRep').className='hint '+(r.rep>0?'okc':r.rep<0?'badc':'');
+  document.getElementById('rev').hidden=false;
+}
 function sell(i){
   const c=S.clients[i];const v=offer(c);if(!v)return;const k=KINDS[c.kind];
-  const cost=ORDER.reduce((s,x)=>s+(B()[x].cost||0),0);
-  S.money+=v;S.rep+=k.rep;S.sold++;S.daySales=(S.daySales||0)+1;addXP(50);S.build={};S.tested=false;S.clients.splice(i,1);
-  haptic('heavy');toast(t('soldPc',{c:person(c),m:fmt(v),p:fmt(v-cost),r:k.rep}),'win');
-  UNLOCK.forEach((u,j)=>{if(j&&S.rep>=u&&S.rep-k.rep<u)setTimeout(()=>toast(t('unlock',{n:j+1}),'win'),3000)});
+  const cost=ALLK.reduce((s,x)=>s+(B()[x]?B()[x].cost||0:0),0);
+  const rt=rateSale(c);const gain=rt.s>=2?Math.round(k.rep*(rt.s-2)/3):-Math.ceil((2-rt.s)*2+.01);
+  const before=S.rep;S.rep=Math.max(0,S.rep+gain);
+  const rev={n:person(c),k:c.kind,s:rt.s,t:rt.txt,d:S.day,rep:gain};S.reviews.unshift(rev);S.reviews=S.reviews.slice(0,60);
+  S.money+=v;S.sold++;S.daySales=(S.daySales||0)+1;addXP(50);S.build={};S.tested=false;S.clients.splice(i,1);
+  haptic('heavy');toast(t('soldPc2',{c:person(c),m:fmt(v),p:fmt(v-ALLK.reduce((a,x)=>a,0)-cost)}),'win');
+  setTimeout(()=>showReview(rev),500);setTimeout(serverClaim,1500);
+  UNLOCK.forEach((u,j)=>{if(j&&S.rep>=u&&before<u)setTimeout(()=>toast(t('unlock',{n:j+1}),'win'),3500)});
   render();
 }
 const NEEDS=2;
@@ -649,7 +820,7 @@ function addXP(n){const a=lvl();S.xp+=Math.round(n*(S.vip?1.5:1));const b=lvl();
 const FREEP={5:'Kingston Fury 2×8 ГБ DDR4-3200',10:'GeForce GTX 1660 Super',15:'Ryzen 5 5600',20:'GeForce RTX 3060 12 ГБ',25:'Corsair RM750e',30:'GeForce RTX 4070 Super',35:'GeForce RTX 4060 Ti',40:'Ryzen 7 7800X3D',45:'Seasonic Focus GX-850',50:'GeForce RTX 4080 Super'};
 const VIPP={5:'vx1',10:'vx2',15:'vx3',20:'vx4',25:byName('GeForce RTX 4080 Super'),30:'vx5',35:byName('GeForce RTX 5080'),40:'vx6',45:byName('Ryzen 9 9950X3D')};
 function reward(tr,l){
-  if(tr==='f'){if(FREEP[l])return{part:byName(FREEP[l])};if(l%3===0)return{rep:3};return{money:30000+l*6000}}
+  if(tr==='f'){if(FREEP[l])return{part:byName(FREEP[l])};if(l%3===0)return{rep:3};return{money:15000+l*3000}}
   if(l===50)return{slot:1};if(VIPP[l])return{part:VIPP[l]};if(l%4===0)return{rep:6};return{money:80000+l*15000};
 }
 const rText=r=>r.slot?t('slotR'):r.part?pn(part(r.part)):r.rep?t('repR',{n:r.rep}):fmt(r.money);
@@ -661,7 +832,7 @@ function claim(tr,l,quiet){
   if(!quiet){haptic('medium');toast(t('claimed',{r:rText(r)}),'win');render()}
 }
 function claimAll(){const c=claimable();c.forEach(([a,b])=>claim(a,b,1));haptic('heavy');toast(t('claimedN',{n:c.length}),'win');render()}
-const PACKS=[{stars:50,money:150000},{stars:150,money:500000},{stars:400,money:1500000}];
+const PACKS=[{stars:50,money:320000},{stars:150,money:960000},{stars:400,money:1920000}];
 let pending=null;
 function pay(what){
   pending=what;const st=DON[what]||PACKS[what].stars;
@@ -669,7 +840,7 @@ function pay(what){
   if(window.GARNEX_API&&tg&&tg.initData&&tg.openInvoice){serverPay(what);return}
   document.getElementById('payTitle').textContent=t('payT')+' · '+st+' ⭐';document.getElementById('payTxt').textContent=t('payTxt');
   document.getElementById('payOk').textContent=t('payDemo');
-  if(window.GARNEX_DEMO===false){document.getElementById('payTxt').textContent=S.lang==='en'?'Payments are coming soon. Stay tuned!':'Покупки скоро появятся. Следите за обновлениями!';document.getElementById('payOk').hidden=true;var T=window.Telegram&&Telegram.WebApp;document.getElementById('payTxt').textContent+=' ['+'v1.7'+' · api:'+(window.GARNEX_API?'да':'НЕТ')+' · tg:'+(T?'да':'НЕТ')+' · init:'+(T&&T.initData?'да':'НЕТ')+' · invoice:'+(T&&T.openInvoice?'да':'НЕТ')+' · ver:'+(T&&T.version||'-')+' · '+(T&&T.platform||'-')+']'}document.getElementById('payNo').textContent=t('cancel');
+  if(window.GARNEX_DEMO===false){document.getElementById('payTxt').textContent=S.lang==='en'?'Payments are coming soon. Stay tuned!':'Покупки скоро появятся. Следите за обновлениями!';document.getElementById('payOk').hidden=true;var T=window.Telegram&&Telegram.WebApp;document.getElementById('payTxt').textContent+=' ['+'v2.1'+' · api:'+(window.GARNEX_API?'да':'НЕТ')+' · tg:'+(T?'да':'НЕТ')+' · init:'+(T&&T.initData?'да':'НЕТ')+' · invoice:'+(T&&T.openInvoice?'да':'НЕТ')+' · ver:'+(T&&T.version||'-')+' · '+(T&&T.platform||'-')+']'}document.getElementById('payNo').textContent=t('cancel');
   document.getElementById('pay').hidden=false;document.getElementById('payOk').focus();
 }
 const itemKey=w=>typeof w==='number'?'pack'+w:w;
@@ -690,7 +861,7 @@ function serverPay(what){
 }
 function serverClaim(){
   const tg=window.Telegram&&Telegram.WebApp;if(!API()||!tg||!tg.initData)return;
-  fetch(API()+'/claim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData})})
+  fetch(API()+'/claim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData,stats:myStats()})})
    .then(r=>r.json()).then(d=>{if(d.error)return;let ch=false;(d.items||[]).forEach(i=>{applyItem(i);ch=true});(d.grants||[]).forEach(g=>{applyGrant(g);ch=true});if(!!d.vip!==!!S.vip){S.vip=!!d.vip;genClients();ch=true;if(S.vip)toast(t('vipGot'),'win')}if(d.admin){isAdm=true;document.getElementById('bAdm').hidden=false}if(ch){haptic('heavy');render()}else save()}).catch(()=>{});
 }
 /* ---------- ADMIN ---------- */
@@ -781,7 +952,7 @@ function donView(){
 /* ---------- FARM ---------- */
 const FRATE=82.5,MAXS=4;
 const SLOTC=[0,0,150000,400000,1000000,2500000,5000000,9000000];
-const rigHash=parts=>{const g=parts.map(x=>part(x.id)).find(p=>p.c==='gpu'),c=parts.map(x=>part(x.id)).find(p=>p.c==='cpu');return Math.round((g?g.p:0)*1.2+(c?c.p*.15:0))};
+const rigHash=parts=>{const ps=parts.map(x=>part(x.id)),gs=ps.filter(p=>p.c==='gpu'),c=ps.find(p=>p.c==='cpu');return Math.round(gs.reduce((a,g)=>a+g.p*1.2,0)+(c?c.p*.15:0))};
 const boostOn=()=>(S.farm.boost||0)>Date.now();
 const rate=()=>S.farm.rigs.reduce((a,r)=>a+r.hash,0)*FRATE*(S.vip?1.2:1)*(boostOn()?2:1);
 const capH=()=>S.vip?24:8;
@@ -789,12 +960,13 @@ function accrue(){const now=Date.now(),dt=Math.max(0,(now-(S.farm.last||now))/36
 function putFarm(){
   if(!S.tested||missing().length)return toast(t('needTested'),'bad');
   if(S.farm.rigs.length>=S.farm.slots)return toast(t('noSlot'),'bad');
-  accrue();const parts=ORDER.map(k=>B()[k]);const h=rigHash(parts);
-  S.farm.rigs.push({parts,hash:h,score:S.score});S.build={};S.tested=false;addXP(15);haptic('heavy');toast(t('onFarm',{h}),'win');tab='farm';render();
+  accrue();const parts=ALLK.filter(k=>B()[k]).map(k=>B()[k]);const h=rigHash(parts);
+  S.farm.rigs.push({parts,hash:h,score:S.score});setTimeout(serverClaim,1500);S.build={};S.tested=false;addXP(15);haptic('heavy');toast(t('onFarm',{h}),'win');tab='farm';render();
 }
 function removeRig(i){accrue();S.farm.rigs[i].parts.forEach(p=>S.inv.push(p));S.farm.rigs.splice(i,1);toast(t('removed'));render()}
 function buySlot(){const c=SLOTC[S.farm.slots];if(S.farm.slots>=MAXS)return;if(S.money<c)return toast(t('noMoney'),'bad');S.money-=c;S.farm.slots++;haptic('medium');toast(t('slotBought'),'win');render()}
-function collect(){accrue();const v=Math.floor(S.farm.bank);if(v<1)return;S.money+=v;S.farm.bank=0;addXP(5);haptic('heavy');toast(t('collected',{m:fmt(v)}),'win');render()}
+const monKey=()=>new Date().toISOString().slice(0,7);
+function collect(){accrue();const v=Math.floor(S.farm.bank);if(v<1)return;S.money+=v;if(!S.fm||S.fm.m!==monKey())S.fm={m:monKey(),v:0};S.fm.v+=v;S.farm.bank=0;addXP(5);haptic('heavy');toast(t('collected',{m:fmt(v)}),'win');render()}
 function miniRig(r,i){const g=part(r.parts.find(x=>part(x.id).c==='gpu').id),cs=part(r.parts.find(x=>part(x.id).c==='case').id);
   return `<svg viewBox="0 0 90 100" class="mrig"><rect x="4" y="4" width="82" height="92" rx="8" fill="#110e22" stroke="${cs.rgb?'url(#mg'+i+')':'#4d4780'}" stroke-width="2.5"/><defs><linearGradient id="mg${i}"><stop offset="0" stop-color="#22e3ff"/><stop offset="1" stop-color="#ff3da8"/></linearGradient></defs>
   ${[24,50,76].map(y=>`<g class="mf" style="transform-origin:72px ${y}px"><circle cx="72" cy="${y}" r="9" fill="#0b0918" stroke="${cs.rgb?'#22e3ff':'#3a3560'}" stroke-width="1.5"/><path d="M72 ${y-7}v14M65 ${y}h14" stroke="#4d4780" stroke-width="2.5"/></g>`).join('')}
@@ -818,7 +990,7 @@ function farmView(){
 setInterval(()=>{try{accrue();const b=document.getElementById('fBank');if(b){b.textContent=fmt(S.farm.bank);const c=rate()*capH();document.getElementById('fBar').style.width=(c?Math.min(100,S.farm.bank/c*100):0)+'%'}save()}catch(e){}},2000);
 
 /* ---------- TABS ---------- */
-let tab='shop',cat='gpu',grp='all';
+let tab='shop',cat='gpu',grp='all',shopQ='',shopSort='price',invCat='all';
 function renderTabs(){
   const T=[['shop'],['market'],['inv',S.inv.length],['clients',S.clients.length],['farm',S.farm.bank>=1&&S.farm.rigs.length?'$':0]];
   const TI={shop:'M3 6h18l-2 9H6zM6 15l-1 4h14M9 21h.01M17 21h.01',market:'M3 9l2-5h14l2 5M3 9h18v11H3zM9 20v-6h6v6',inv:'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',clients:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.6',farm:'M4 20V8l8-5 8 5v12M8 20v-6h8v6M8 10h8'};
@@ -833,38 +1005,57 @@ function spec(p){
   return a.join(' · ')||t('basic');
 }
 const bars=p=>{const mx={cpu:100,gpu:125,ram:20,ssd:12}[p.c];const st=`<span class="tier" title="T${p.t}">${'<i></i>'.repeat(p.t)}${'<i class=o></i>'.repeat(4-p.t)}</span>`;return `<div class="bars">${mx?`<span class="pb"><i style="width:${Math.round(p.p/mx*100)}%"></i></span>`:''}${st}</div>`};
+const wOf=p=>p.w||p.watt||p.tdp||0;
+function shopList(){
+  const q=shopQ.trim().toLowerCase();
+  const L=P.filter(p=>p.c===cat&&!p.vip&&(grp==='all'||p.g===grp)&&(!q||(pn(p)+' '+(p.g||'')+' '+(p.s||'')+' '+(p.d||'')+' '+wOf(p)+'w').toLowerCase().includes(q)));
+  const so={price:(a,b)=>a.price-b.price,price_d:(a,b)=>b.price-a.price,pow:(a,b)=>(b.p||0)-(a.p||0)||a.price-b.price,w:(a,b)=>wOf(a)-wOf(b)||a.price-b.price,w_d:(a,b)=>wOf(b)-wOf(a)||a.price-b.price}[shopSort];
+  if(!L.length)return `<div class="empty">${t('nothing')}</div>`;
+  return L.sort(so).map(p=>{const lk=!unlocked(p.t);return `<div class="item">${ico(p.c,bcol(p))}<div><h3>${pn(p)}${tags(p)}${lk?`<span class="tag lock">${t('repN',{n:UNLOCK[p.t-1]})}</span>`:''}</h3><p>${spec(p)}</p>${bars(p)}</div><div class="pr">${S.vip?`<s class="old">${fmt(p.price)}</s> `:''}${fmt(price(p))}<button class="btn" data-buy="${p.id}" ${lk||S.money<price(p)?'disabled':''}>${t('buy')}</button></div></div>`}).join('');
+}
 const tags=(p,used)=>(p.vip?'<span class="tag vipt">VIP</span>':'')+(p.rgb?'<span class="tag rgbt">RGB</span>':'')+(used?`<span class="tag used">${t('used')}</span>`:'');
 function renderView(){
   const v=document.getElementById('view');let h='';
   if(tab==='shop'){
     const gs=[...new Set(P.filter(p=>p.c===cat&&p.g).map(p=>p.g))];
     h=`<div class="cats">${ORDER.map(c=>`<button data-cat="${c}" class="${cat===c?'act':''}">${catN(c)}</button>`).join('')}</div>`+
-    (gs.length>1?`<div class="cats" style="padding-top:0">${['all',...gs].map(g=>`<button data-grp="${g}" class="${grp===g?'act':''}">${g==='all'?t('all'):gN(g)}</button>`).join('')}</div>`:'')+'<div class="list">'+
-    P.filter(p=>p.c===cat&&!p.vip&&(grp==='all'||p.g===grp)).sort((a,b)=>a.price-b.price).map(p=>{const lk=!unlocked(p.t);return `<div class="item">${ico(p.c,bcol(p))}<div><h3>${pn(p)}${tags(p)}${lk?`<span class="tag lock">${t('repN',{n:UNLOCK[p.t-1]})}</span>`:''}</h3><p>${spec(p)}</p>${bars(p)}</div><div class="pr">${S.vip?`<s class="old">${fmt(p.price)}</s> `:''}${fmt(price(p))}<button class="btn" data-buy="${p.id}" ${lk||S.money<price(p)?'disabled':''}>${t('buy')}</button></div></div>`}).join('')+'</div>';
+    (gs.length>1?`<div class="cats" style="padding-top:0">${['all',...gs].map(g=>`<button data-grp="${g}" class="${grp===g?'act':''}">${g==='all'?t('all'):gN(g)}</button>`).join('')}</div>`:'')+
+    `<div class="srch"><input id="shopQ" type="search" placeholder="${t('searchPh')}" value="${shopQ.replace(/"/g,'&quot;')}" autocomplete="off"><select id="shopSort">${[['price','sPrice'],['price_d','sPriceD'],['pow','sPow'],['w','sW'],['w_d','sWD']].map(([v,l])=>`<option value="${v}" ${shopSort===v?'selected':''}>${t(l)}</option>`).join('')}</select></div>`+
+    '<div class="list" id="shopList">'+shopList()+'</div>';
   }else if(tab==='market'){
     h=`<p class="hint" style="margin-top:12px">${t('mHint')}</p><div class="list">`+
     (S.market.length?S.market.map((m,i)=>{const p=part(m.id);const nt=NOTES[m.note%NOTES.length][S.lang==='en'?1:0];return `<div class="item">${ico(p.c,bcol(p))}<div><h3>${pn(p)}${tags(p,1)}</h3><p>${catN(p.c)} · ${spec(p)} · <s>${fmt(p.price)}</s></p><p class="seller"><b>${seller(m)}</b> — «${nt}»</p></div><div class="pr">${fmt(m.price)}<button class="btn mg" data-used="${i}" ${S.money<m.price?'disabled':''}>${t('take')}</button>${m.hag?'':`<button class="btn alt" data-hag="${i}">${t('haggle')}</button>`}</div></div>`}).join(''):`<div class="empty">${t('mEmpty')}</div>`)+'</div>';
     if(S.ads.length)h+=`<h2 class="sub">${t('myAds')}</h2><p class="hint">${t('adNote')}</p><div class="list">`+S.ads.map((a,i)=>{const p=part(a.it.id);return `<div class="item">${ico(p.c,bcol(p))}<div><h3>${pn(p)}${tags(p,a.it.used)}</h3><p>${catN(p.c)}</p></div><div class="pr">${fmt(a.price)}<button class="btn alt" data-unl="${i}">${t('unlist')}</button></div></div>`}).join('')+'</div>';
   }else if(tab==='inv'){
-    h='<div class="list">'+(S.inv.length?S.inv.map(it=>{const p=part(it.id);return `<div class="item">${ico(p.c,bcol(p))}<div><h3>${pn(p)}${tags(p,it.used)}</h3><p>${catN(p.c)} · ${spec(p)}</p></div><div class="pr"><button class="btn" data-inst="${it.uid}">${t('install')}</button><button class="btn alt" data-ad="${it.uid}">${t('list')}</button><button class="btn alt" data-sellp="${it.uid}">${t('scrap')}</button></div></div>`}).join(''):`<div class="empty">${t('iEmpty')}</div>`)+'</div>';
+    const cnt=c=>S.inv.filter(it=>part(it.id).c===c).length;
+    h=`<div class="cats">${['all',...ORDER].filter(c=>c==='all'||cnt(c)).map(c=>`<button data-icat="${c}" class="${invCat===c?'act':''}">${c==='all'?t('all'):catN(c)} <span class="hint">${c==='all'?S.inv.length:cnt(c)}</span></button>`).join('')}</div>`;
+    if(invCat!=='all'&&!cnt(invCat))invCat='all';
+    const IL=S.inv.filter(it=>invCat==='all'||part(it.id).c===invCat).sort((a,b)=>ORDER.indexOf(part(a.id).c)-ORDER.indexOf(part(b.id).c));
+    h+='<div class="list">'+(IL.length?IL.map(it=>{const p=part(it.id);return `<div class="item">${ico(p.c,bcol(p))}<div><h3>${pn(p)}${tags(p,it.used)}</h3><p>${catN(p.c)} · ${spec(p)}</p></div><div class="pr"><button class="btn" data-inst="${it.uid}">${t('install')}</button><button class="btn alt" data-ad="${it.uid}">${t('list')}</button><button class="btn alt" data-sellp="${it.uid}">${t('scrap')}</button></div></div>`}).join(''):`<div class="empty">${t('iEmpty')}</div>`)+'</div>';
   }else if(tab==='farm'){h=farmView();
   }else{
     const ix=S.lang==='en'?1:0;
-    h='<div class="list">'+(S.clients.length?S.clients.map((c,i)=>{const k=KINDS[c.kind];const o=offer(c);const okS=S.tested&&S.score>=k.S;const nm=person(c);
+    const av=avgRating();
+    h=`<div class="ratec"><div><span class="hint">${t('myRating')}</span><div class="rr">${starStr(av)}<b>${av?av.toFixed(1).replace('.',S.lang==='en'?'.':','):'—'}</b></div></div><div style="text-align:right"><span class="hint">${t('revCount',{n:S.reviews.length})}</span><br><span class="hint">${t('cliPerDay',{n:clientsCount()+(S.vip?2:0)})}</span></div></div>${(()=>{const nt=nextTier();return nt?`<p class="hint" style="margin:6px 2px 0">${nt.rev?t('moreCli0'):t('moreCli',{s:nt.star})}</p>`:''})()}`;
+    h+='<div class="list">'+(S.clients.length?S.clients.map((c,i)=>{const k=KINDS[c.kind];const o=offer(c);const okS=S.tested&&S.score>=k.S;const nm=person(c);
       return `<div class="client"><div class="who"><div class="ava" style="background:${c.col}">${nm[0]}</div><div><h3 style="font-size:16px">${nm}</h3><span class="hint">${k.k[ix]}</span></div></div>
       <q>«${k.lines[c.li%k.lines.length][ix]}»</q>
-      <div class="reqs"><span class="${S.tested?(okS?'ok':'no'):''}">${t('minPts',{n:num(k.S)})}</span><span>${t('budget',{m:fmt(c.B)})}</span>${k.rgb?`<span class="${rgbCount()?'ok':''}">${t('wantsRgb')}</span>`:''}</div>
+      <div class="reqs"><span class="${S.tested?(okS?'ok':'no'):''}">${t('minPts',{n:num(k.S)})}</span><span>${t('budget',{m:fmt(c.B)})}</span>${k.rgb?`<span class="${S.tested?(rgbCount()?'ok':'no'):''}">${t('wantsRgb')}</span>`:''}${(c.pr||[]).map(p=>`<span class="${S.tested?(PREFS[p].ok()?'ok':'no'):''}">${PREFS[p][S.lang==='en'?'en':'ru']}</span>`).join('')}</div>
       <button class="btn" data-sell="${i}" ${o?'':'disabled'}>${o?t('sellFor',{m:fmt(o)}):S.tested?t('weak'):t('buildFirst')}</button></div>`}).join(''):`<div class="empty">${t('noClients')}</div>`)+'</div>';
     h+=`<div class="dayrow"><span class="hint">${t('soldN',{n:S.sold})}</span><button class="btn alt" id="bDay" ${canNext()?'':'disabled'}>${t('next')}</button></div><div class="dayp"><span>${t('daySales')}</span><b>${Math.min(S.daySales||0,NEEDS)} / ${NEEDS}</b><div class="xpbar"><i style="width:${Math.min(100,(S.daySales||0)/NEEDS*100)}%"></i></div>${canNext()?'':`<p class="hint">${t('needSales',{n:NEEDS-(S.daySales||0)})}</p>`}</div>`;
+    if(S.reviews.length)h+=`<h2 class="sub">${t('reviews')}</h2><div class="list">`+S.reviews.slice(0,15).map(r=>`<div class="revc"><div class="rh"><b>${r.n}</b>${starStr(r.s)}</div><p>«${r.t[S.lang==='en'?1:0]}»</p><span class="hint">${KINDS[r.k].k[S.lang==='en'?1:0]} · ${t('day')} ${r.d} · ${r.rep>0?'+'+r.rep:r.rep} ${t('rep').toLowerCase()}</span></div>`).join('')+'</div>';
   }
   v.innerHTML=h;
 }
 
 /* ---------- EVENTS ---------- */
+document.getElementById('view').addEventListener('input',e=>{if(e.target.id==='shopQ'){shopQ=e.target.value;document.getElementById('shopList').innerHTML=shopList()}});
+document.getElementById('view').addEventListener('change',e=>{if(e.target.id==='shopSort'){shopSort=e.target.value;document.getElementById('shopList').innerHTML=shopList()}});
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;renderTabs();renderView()}});
 document.getElementById('view').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.cat){cat=d.cat;grp='all';renderView()}
+  if(d.cat){cat=d.cat;grp='all';shopQ='';renderView()}
+  else if(d.icat){invCat=d.icat;renderView()}
   else if(d.grp){grp=d.grp;renderView()}
   else if(d.buy)buy(d.buy);
   else if(d.used)buyUsed(+d.used);
@@ -881,22 +1072,25 @@ document.getElementById('view').addEventListener('click',e=>{
   else if(d.collect)collect();
 });
 function sheetClick(e){const b=e.target.closest('button');if(e.target.classList.contains('sheet')||(b&&b.hasAttribute('data-close')))return openSheet(null);if(!b)return;const d=b.dataset;
-  if(d.cl)claim(d.cl[0],+d.cl.slice(1));else if(d.clall)claimAll();else if(d.vip)pay('vip');else if(d.pack)pay(+d.pack);else if(d.don)pay(d.don);else if(d.pt){passTab=d.pt;renderSheet()}else if(d.lb){lbCat=d.lb;renderSheet();document.getElementById('topBody').scrollTop=0}else if(sheet==='shAdm')admClick(d)}
-['shPass','shDon','shSet','shTop','shAdm'].forEach(x=>document.getElementById(x).addEventListener('click',sheetClick));
+  if(d.cl)claim(d.cl[0],+d.cl.slice(1));else if(d.clall)claimAll();else if(d.vip)pay('vip');else if(d.pack)pay(+d.pack);else if(d.don)pay(d.don);else if(d.pt){passTab=d.pt;renderSheet()}else if(d.lb){lbCat=d.lb;renderSheet();document.getElementById('topBody').scrollTop=0}else if(d.unc){uninstall(d.unc);renderSheet()}else if(d.unall){clearAll();openSheet(null)}else if(sheet==='shAdm')admClick(d)}
+['shPass','shDon','shSet','shTop','shAdm','shBuild'].forEach(x=>document.getElementById(x).addEventListener('click',sheetClick));
 document.getElementById('bAdm').addEventListener('click',()=>{if(isAdm)openSheet('shAdm')});
 try{const U=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user;if(U&&window.GARNEX_ADMIN&&String(window.GARNEX_ADMIN).split(',').map(x=>x.trim()).includes(String(U.id))){isAdm=true;document.getElementById('bAdm').hidden=false}}catch(e){}
-document.getElementById('bTop').addEventListener('click',()=>openSheet('shTop'));
+document.getElementById('bTop').addEventListener('click',()=>{fetchTop(true);openSheet('shTop')});
 document.getElementById('bPass').addEventListener('click',()=>{passTab='rw';openSheet('shPass')});
 document.getElementById('bDon').addEventListener('click',()=>openSheet('shDon'));
 document.getElementById('bSet').addEventListener('click',()=>openSheet('shSet'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!document.getElementById('pay').hidden){pending=null;document.getElementById('pay').hidden=true}else openSheet(null)}});
 document.getElementById('payOk').addEventListener('click',grant);
+document.getElementById('revOk').addEventListener('click',()=>document.getElementById('rev').hidden=true);
+document.getElementById('rev').addEventListener('click',e=>{if(e.target.id==='rev')e.target.hidden=true});
 document.getElementById('payNo').addEventListener('click',()=>{pending=null;document.getElementById('pay').hidden=true});
 document.getElementById('pay').addEventListener('click',e=>{if(e.target.id==='pay'){pending=null;e.target.hidden=true}});
+document.getElementById('sets').addEventListener('click',e=>{const b=e.target.closest('[data-ny]');if(!b)return;const [k,v]=b.dataset.ny.split(':');S.ny[k]=/^\d$/.test(v)?+v:v;haptic();render()});
 document.getElementById('sets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!(b.dataset.cur||b.dataset.lang))return;if(b.dataset.cur)S.cur=b.dataset.cur;if(b.dataset.lang)S.lang=b.dataset.lang;haptic();render()});
 document.getElementById('rig').addEventListener('click',e=>{const g=e.target.closest('.slot');if(g)onSlot(g.dataset.c)});
 document.getElementById('bTest').addEventListener('click',test);
-document.getElementById('bClear').addEventListener('click',clearAll);
+document.getElementById('bClear').addEventListener('click',()=>openSheet('shBuild'));
 
 /* ---------- 3D RIG ---------- */
 const R3=(()=>{
@@ -985,7 +1179,7 @@ const R3=(()=>{
   g.add(rot);fans.push(rot);return g}
 
  const SL={
-  case:{g:[4.5,4.6,2.1,0,0,0],lab:[0,2.68,0],make(p){const g=new T.Group(),dk=new T.MeshPhysicalMaterial({color:0x0f0d1e,metalness:.55,roughness:.45,clearcoat:.2,clearcoatRoughness:.4});
+  case:{g:[4.5,4.6,2.1,0,0,0],lab:[0,2.68,0],make(p){if(p.open)return openCase(p);const g=new T.Group(),dk=new T.MeshPhysicalMaterial({color:0x0f0d1e,metalness:.55,roughness:.45,clearcoat:.2,clearcoatRoughness:.4});
     g.add(box(4.5,4.6,.05,dk,0,0,-1.05),box(.05,4.6,2.1,dk,2.25,0,0),box(4.5,.05,2.1,dk,0,-2.3,0));
     const mf=meshT.clone();mf.needsUpdate=true;mf.repeat.set(9,9);const front=box(.05,4.6,2.1,new T.MeshStandardMaterial({map:mf,transparent:true,alphaTest:.3,roughness:.8,metalness:.3,side:T.DoubleSide}),-2.25,0,0);front.castShadow=false;g.add(front);
     const mt=meshT.clone();mt.needsUpdate=true;mt.repeat.set(9,4);g.add(box(4.5,.05,2.1,new T.MeshStandardMaterial({map:mt,transparent:true,alphaTest:.3,roughness:.8,metalness:.3,side:T.DoubleSide}),0,2.3,0));
@@ -995,6 +1189,7 @@ const R3=(()=>{
     const em=new T.LineBasicMaterial({color:p.rgb?0x22e3ff:0x3d3870});if(p.rgb)edges.push(em);
     g.add(new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(4.5,4.6,2.1)),em));
     [[-1.9,.75],[-1.9,-.75],[1.9,.75],[1.9,-.75]].forEach(([a,c])=>g.add(box(.5,.12,.3,M(0x0a0910,{roughness:.9}),a,-2.38,c)));
+    rearDetail(g);
     g.add(cyl(.07,.06,M(0x22e3ff,{emissive:0x22e3ff,emissiveIntensity:1}),-1.85,2.34,.55,'y'));emis.push(g.children[g.children.length-1].material);
     [-1.55,-1.35].forEach(a=>g.add(box(.12,.03,.05,M(0x050409),a,2.33,.55)));
     const gm=M(0x07060c,{roughness:.95,metalness:0});[1.25,.35,-.55].forEach(y=>g.add(box(.16,.55,.03,gm,-.62,y,-1.025)));g.add(box(.7,.14,.03,gm,.4,2.1,-1.025));
@@ -1045,8 +1240,8 @@ const R3=(()=>{
   ram:{g:[.3,1.3,.34,1.58,1.1,-.78],lab:[1.58,2.0,-.6],make(p){const g=new T.Group(),tx=ramT(p),side=TX(tx,{metalness:.6,roughness:.4}),dk=M(0x1b1930,{metalness:.6});
     [1.5,1.66].forEach(x=>{g.add(box(.055,1.3,.3,[side,side,dk,dk,dk,dk],x,1.1,-.79));
       g.add(p.rgb?box(.06,1.3,.06,(()=>{const m=M(0xffffff,{emissive:0x22e3ff,emissiveIntensity:.8,transparent:true,opacity:.92,roughness:.2,metalness:0});rgbM.push(m);return m})(),x,1.1,-.61):box(.06,1.3,.04,M(0x3a3658,{metalness:.7}),x,1.1,-.62))});return g}},
-  gpu:{g:[2.6,.42,1.18,.7,-.35,-.34],lab:[.7,-.35,.45],make(p){const g=new T.Group();
-    const L=1.3+p.p/125*1.9,ty=p.p>45?.5:p.p>15?.34:.22,cx=2.05-L/2,y=-.35,rad=p.g==='Radeon';
+  gpu:{g:[2.6,.42,1.18,.7,-.35,-.34],lab:[.7,-.35,.45],make(p,yy){const g=new T.Group();
+    const L=1.3+p.p/125*1.9,ty=p.p>45?.5:p.p>15?.34:.22,cx=2.05-L/2,y=yy==null?-.35:yy,rad=p.g==='Radeon';
     const sideM=new T.MeshPhysicalMaterial({map:gpuT(p),metalness:.45,roughness:.38,clearcoat:.7,clearcoatRoughness:.2}),dk=new T.MeshPhysicalMaterial({color:rad?0x2a1519:0x201e2a,metalness:.6,roughness:.35,clearcoat:.8,clearcoatRoughness:.2});
     const bp=TX(label((rad?'RADEON':'GEFORCE')+' '+p.g.replace('Radeon',''),'#4d4a62','#a9a7bb',1024,128,40,(x,w,h)=>{x.fillStyle='rgba(0,0,0,.15)';for(let i=0;i<w;i+=40)x.fillRect(i,0,3,h)}),{metalness:.9,roughness:.3});
     g.add(box(L,ty,1.15,[dk,dk,bp,dk,sideM,dk],cx,y,-.34));
@@ -1067,12 +1262,30 @@ const R3=(()=>{
     g.add(box(1.5,.86,1.4,[bk,bk,bk,bk,TX(psuT(p),{metalness:.3,roughness:.5}),bk],1.4,-1.85,-.3));
     [0,1,2,3].forEach(i=>g.add(box(.18,.16,.04,M(0x050409),.85+i*.2,-1.72,.41)));return g}}
  };
+ function rearDetail(g){
+  const io=M(0x0a0910,{metalness:.6}),port=M(0x2a2840,{metalness:.8});
+  g.add(box(.03,.95,.34,M(0x6b6890,{metalness:.9,roughness:.3}),2.29,1.33,-.78));
+  [[1.6,-.86],[1.6,-.7],[1.45,-.86],[1.45,-.7],[1.25,-.78],[1.1,-.86],[1.1,-.7],[.98,-.78]].forEach(([y,z])=>g.add(box(.035,.08,.1,io,2.3,y,z)));
+  for(let i=0;i<7;i++)g.add(box(.035,.1,.6,port,2.29,-.35-i*.14,-.55));
+  const gr=finT.clone();gr.needsUpdate=true;gr.repeat.set(6,1);g.add(box(.03,.75,1.2,TX(gr,{color:0x3a3756,metalness:.7}),2.29,-1.85,-.3));
+  const cbm=M(0x1b1930,{roughness:.9,metalness:0});
+  [[-.62,1.25],[-.62,.35],[-.62,-.55]].forEach(([x,y],i)=>{for(let k=0;k<3;k++)g.add(tube([[x+k*.05,y,-1.05],[x+k*.05-.1,y-.2,-1.14],[x+k*.05+.6,-1.3,-1.14],[1.2+k*.05,-1.42,-1.0]],.025,cbm))});
+  g.add(box(.9,.06,.04,M(0x22e3ff,{roughness:.6}),0,-.2,-1.17));
+ }
+ function openCase(p){const g=new T.Group(),mt=M(0x15122a,{metalness:.75,roughness:.3}),ac=p.rgb?rgbMat():M(0x4d4780,{metalness:.8});
+  g.add(box(4.5,4.6,.06,mt,0,0,-1.05),box(4.6,.1,2.2,mt,0,-2.3,0));
+  [[-2.2,1.0],[2.2,1.0]].forEach(([x,z])=>g.add(box(.08,4.6,.08,ac,x,0,z)));
+  [[-2.2,-1.0],[2.2,-1.0]].forEach(([x,z])=>g.add(box(.1,4.6,.1,mt,x,0,z)));
+  g.add(box(4.5,.08,.08,ac,0,2.3,1.0),box(4.5,.08,.08,mt,0,2.3,-1.0),box(.08,.08,2.0,mt,-2.2,2.3,0),box(.08,.08,2.0,mt,2.2,2.3,0));
+  [[-1.9,.8],[-1.9,-.8],[1.9,.8],[1.9,-.8]].forEach(([a,c])=>g.add(box(.4,.12,.3,M(0x0a0910,{roughness:.9}),a,-2.41,c)));
+  g.add(plane(1.8,.2,label(p.n.replace(' (открытый)',''),'#8b85b8',null,768,86,40),-1.1,-2.2,1.08,{metalness:0}));
+  rearDetail(g);return g}
  function cables(){const g=new T.Group();
   const has=c=>!!B()[c];if(!has('psu'))return g;
   const sl=(c)=>M(c,{roughness:.85,metalness:0});
   if(has('mb')){for(let i=0;i<6;i++){const o=(i-2.5)*.07;g.add(tube([[-.62,.55+o,-1.0],[-.5,.55+o,-.82],[-.3,.55+o,-.82]],.028,sl(i%2?0x1b1930:0x2c2752)))}
     for(let i=0;i<3;i++){const o=(i-1)*.06;g.add(tube([[.4+o,2.1,-1.0],[.3+o,2.0,-.85],[.15+o,1.92,-.85]],.026,sl(0x1b1930)))}}
-  if(has('gpu')){const gg=parts.children.find(c=>c.userData.c==='gpu');const t=gg&&gg.userData.pwr;if(t)for(let i=0;i<3;i++){const o=(i-1)*.06;g.add(tube([[.2+o,-1.38,-.7],[.3+o,-1.0,-.2],[t[0]+o,t[1]+.25,t[2]],[t[0]+o,t[1],t[2]]],.026,sl(0x2c2752)))}}
+  ['gpu','gpu2'].forEach(gk=>{if(!has(gk))return;const gg=parts.children.find(c=>c.userData.c===gk);const t=gg&&gg.userData.pwr;if(t)for(let i=0;i<3;i++){const o=(i-1)*.06;g.add(tube([[.2+o,-1.38,-.7],[.3+o,-1.0,-.2],[t[0]+o,t[1]+.25,t[2]],[t[0]+o,t[1],t[2]]],.026,sl(0x2c2752)))}});
   const s=bp('ssd');if(s&&s.g!=='NVMe'&&has('mb'))g.add(tube([[-1.1,-2.15,-.1],[-.9,-1.6,-.6],[-.45,-1.0,-.85],[-.2,-.8,-.88]],.02,sl(0x7a2440)));
   return g}
  function ghost(c){const s=SL[c].g,g=new T.Group();
@@ -1087,13 +1300,14 @@ const R3=(()=>{
   if(parts){root.remove(parts);dispose(parts)}
   fans=[];rgbM=[];edges=[];emis=[];parts=new T.Group();root.add(parts);
   ORDER.forEach(c=>{const it=B()[c];const g=it?SL[c].make(part(it.id)):ghost(c);g.userData.c=c;parts.add(g);if(it&&c===pc){popG=g;popT=performance.now()}});
+  if(B().gpu2){const g2=SL.gpu.make(part(B().gpu2.id),-1.0);g2.userData.c='gpu2';parts.add(g2);if(pc==='gpu2'){popG=g2;popT=performance.now()}}
   const cb=cables();cb.userData.c='psu';parts.add(cb);
   parts.traverse(o=>{if(o.isMesh){[].concat(o.material).forEach(m=>{if('envMapIntensity' in m)m.envMapIntensity=o.userData.glass?.05:m.metalness>.7?.55:.22});const tr=[].concat(o.material).some(m=>m.transparent&&m.opacity<.5);o.castShadow=!tr&&!o.userData.glass;o.receiveShadow=true}});
  }
- let rotY=-.5,tgt=-.5,drag=null,lastUse=0;
+ let rotY=-.5,tgt=-.5,rotX=.06,tgtX=.06,drag=null,lastUse=0;
  const cv=ren.domElement;
- cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,r:tgt,moved:0}});
- window.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;drag.moved=Math.max(drag.moved,Math.abs(dx)+Math.abs(e.clientY-drag.y));tgt=Math.max(-1.45,Math.min(1.45,drag.r+dx*.008));lastUse=performance.now()});
+ cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,r:tgt,rx:tgtX,moved:0}});
+ window.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;drag.moved=Math.max(drag.moved,Math.abs(dx)+Math.abs(e.clientY-drag.y));tgt=drag.r+dx*.009;tgtX=Math.max(-.3,Math.min(.5,drag.rx+(e.clientY-drag.y)*.004));lastUse=performance.now()});
  window.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;if(d.moved>6)return;
   const r=cv.getBoundingClientRect(),v=new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),rc=new T.Raycaster();rc.setFromCamera(v,cam);
   const hits=rc.intersectObjects(parts.children,true).map(h=>{let o=h.object;while(o&&!o.userData.c)o=o.parent;return o}).filter(Boolean);
@@ -1102,8 +1316,8 @@ const R3=(()=>{
  const ro=new ResizeObserver(size);ro.observe(host);size();
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  function loop(tm){
-  if(!drag&&!still&&tm-lastUse>3500)tgt=-.5+Math.sin(tm*.00035)*.3;
-  rotY+=(tgt-rotY)*.12;root.rotation.y=rotY;
+  if(!drag&&!still&&tm-lastUse>7000){tgt+=.002;tgtX+=(.06-tgtX)*.02}
+  rotY+=(tgt-rotY)*.12;root.rotation.y=rotY;rotX+=(tgtX-rotX)*.12;root.rotation.x=rotX;
   const on=S.tested;
   if(on&&!still)fans.forEach((f,i)=>f.rotation.z+=.24+(i%3)*.02);
   const h=(tm*.00012)%1,col=new T.Color().setHSL(on?h:.52,1,.55),col2=new T.Color().setHSL(on?(h+.5)%1:.9,1,.55);
