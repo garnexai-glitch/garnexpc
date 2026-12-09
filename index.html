@@ -357,7 +357,7 @@ s.old{color:var(--mut);font-weight:600;font-size:13px}
     </div></div>
   <div class="set"><h3 data-i="currency">Валюта</h3><div class="seg" role="group"><button data-cur="KZT">₸</button><button data-cur="RUB">₽</button><button data-cur="USD">$</button></div></div>
   <div class="set"><h3 data-i="language">Язык</h3><div class="seg" role="group"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></div>
-  <p class="hint">GarNexPC v2.11</p>
+  <p class="hint">GarNexPC v2.12</p>
 </div></div></div></div>
 <style>
 #rev{position:fixed;inset:0;z-index:45;background:rgba(6,4,14,.6);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px}
@@ -533,7 +533,7 @@ ru:{rep:'Репутация',day:'День',test:'Запустить тест',c
  donate:'Донат',packs:['Мешок денег','Сейф','Банк'],repR:'+{n} репутации',
  payT:'Оплата Telegram Stars',payTxt:'Настоящая оплата заработает, когда игра запущена как Mini App в вашем боте: сервер бота создаёт счёт в Stars, а игра открывает его. Сейчас это прототип, поэтому покупку можно включить в демо-режиме, чтобы проверить, как всё работает.',
  payDemo:'Включить (демо)',cancel:'Отмена',vipGot:'VIP-пропуск активирован! Награды VIP открыты',packGot:'Зачислено {m}',lvlUp:'Новый уровень пропуска: {n}! Забери награду',claimed:'Получено: {r}',claimedN:'Наград получено: {n}',startB:'Стартовый бонус: {m}',exclusive:'эксклюзив',noReview:'{c} ушёл без отзыва. Репутация +{n}',daySalesHint:'Нужно продать 5 ПК за день, а если клиентов меньше, то всем клиентам дня.',games:'Игры',g_farm:'Ферма',g_roul:'Рулетка',g_daily:'Колесо дня',rWin:'Выигрыш {m}!',rLose:'Не повезло, ставка проиграла',rPays:'платит ×{n}',rClear:'Сбросить',rSpin:'Крутить',
- rHint:'Выбери фишку или впиши свою сумму и нажимай на множители. Колесо полностью случайное: x1 выпадает в 50% случаев, x2 — 30%, x5 — 15%, x10 — 5%. Выигрыш = ставка × множитель. Это игровые деньги.',rOwn:'Своя ставка, {c}',rOwnBtn:'Своя',rOwnErr:'Впиши сумму ставки',rLim:'До {a} за прокрутку · сегодня можно поставить ещё {b}',rLimSpin:'Максимум {a} за одну прокрутку',rLimDay:'Дневной лимит ставок {a} исчерпан',
+ rHint:'Выбери фишку или впиши свою сумму и нажимай на множители. Колесо полностью случайное: x1 выпадает в 50% случаев, x2 — 30%, x5 — 15%, x10 — 5%. Выигрыш = ставка × множитель. Это игровые деньги.',rOwn:'Своя ставка, {c}',rNoLim:'♾ Лимит ставок снят администратором',rOwnBtn:'Своя',rOwnErr:'Впиши сумму ставки',rLim:'До {a} за прокрутку · сегодня можно поставить ещё {b}',rLimSpin:'Максимум {a} за одну прокрутку',rLimDay:'Дневной лимит ставок {a} исчерпан',
  dSpin:'Крутить колесо дня',dNext:'Следующая прокрутка через',rar_c:'Обычная',rar_r:'Редкая',rar_e:'Эпическая',rar_l:'Легендарная',
  rarD_c:'2–5 тыс. ₽, репутация или опыт',rarD_r:'10–20 тыс. ₽, опыт или ускоритель фермы на 6 ч',rarD_e:'50–80 тыс. ₽, ускоритель на 24 ч или деталь',rarD_l:'Х2 ферма на 7 дней + 150 000 ₽',
  xpW:'опыта',boostW:'Х2 ферма на {h}',days7:'7 дней',hShort:'ч',dMore:'Наборы',dn_starter:'Набор новичка',ds_starter:'60 000 ₽ + 100 репутации + видеокарта или процессор 2-го уровня',dn_farmer:'Набор фермера',ds_farmer:'+1 слот фермы и Х2 доход фермы на 2 дня',dn_xp10:'+10 уровней пропуска',ds_xp10:'Сразу 1000 опыта в пропуске сезона',dn_rep:'Репутация +300',ds_rep:'Быстрее открыть новые уровни железа',dn_spin:'Ещё прокрутка колеса дня',ds_spin:'Сбрасывает таймер колеса дня',dg_spin:'Колесо дня снова доступно!',dg_rep:'+300 репутации!',dg_starter:'Набор новичка получен! {p}',dg_farmer:'Набор фермера: слот и Х2 ферма на 2 дня!',dg_xp:'+1000 опыта пропуска!',payWait:'Оплата прошла, начисляем награду…',dualNo:'Для второй видеокарты нужна плата с пометкой «2×GPU» и процессор от силы 20. Видеокарта заменена.',dualOk:'Вторая видеокарта установлена! Мощность растёт',gpu2:'Вторая видеокарта',
@@ -568,7 +568,7 @@ en:{rep:'Reputation',day:'Day',test:'Run test',clear:'Remove parts',hint:'Drag t
  donate:'Top up',packs:['Bag of cash','Safe','Bank'],repR:'+{n} reputation',
  payT:'Telegram Stars payment',payTxt:'Real payments will work once the game runs as a Mini App in your bot: the bot server creates a Stars invoice and the game opens it. This is a prototype, so you can switch the purchase on in demo mode to see how it works.',
  payDemo:'Turn on (demo)',cancel:'Cancel',vipGot:'VIP pass activated! VIP rewards unlocked',packGot:'Added {m}',lvlUp:'Pass level {n}! Claim your reward',claimed:'Claimed: {r}',claimedN:'Rewards claimed: {n}',startB:'Starting bonus: {m}',exclusive:'exclusive',noReview:'{c} left without a review. Reputation +{n}',daySalesHint:'Sell 5 PCs a day, or every client of the day if there are fewer.',games:'Games',g_farm:'Farm',g_roul:'Roulette',g_daily:'Daily wheel',rWin:'You win {m}!',rLose:'No luck, the bet lost',rPays:'pays ×{n}',rClear:'Clear',rSpin:'Spin',
- rHint:'Pick a chip or type your own amount, then tap the multipliers. The wheel is fully random: x1 lands 50% of the time, x2 30%, x5 15%, x10 5%. Win = bet × multiplier. This is in-game money.',rOwn:'Your bet, {c}',rOwnBtn:'Custom',rOwnErr:'Enter a bet amount',rLim:'Up to {a} per spin · {b} left today',rLimSpin:'Max {a} per spin',rLimDay:'Daily betting limit of {a} reached',
+ rHint:'Pick a chip or type your own amount, then tap the multipliers. The wheel is fully random: x1 lands 50% of the time, x2 30%, x5 15%, x10 5%. Win = bet × multiplier. This is in-game money.',rOwn:'Your bet, {c}',rNoLim:'♾ Betting limit removed by admin',rOwnBtn:'Custom',rOwnErr:'Enter a bet amount',rLim:'Up to {a} per spin · {b} left today',rLimSpin:'Max {a} per spin',rLimDay:'Daily betting limit of {a} reached',
  dSpin:'Spin the daily wheel',dNext:'Next spin in',rar_c:'Common',rar_r:'Rare',rar_e:'Epic',rar_l:'Legendary',
  rarD_c:'2–5k ₽, reputation or XP',rarD_r:'10–20k ₽, XP or 6 h farm booster',rarD_e:'50–80k ₽, 24 h booster or a part',rarD_l:'X2 farm for 7 days + 150,000 ₽',
  xpW:'XP',boostW:'X2 farm for {h}',days7:'7 days',hShort:'h',dMore:'Bundles',dn_starter:'Starter pack',ds_starter:'60,000 ₽ + 100 reputation + a tier 2 GPU or CPU',dn_farmer:'Farmer pack',ds_farmer:'+1 farm slot and X2 farm income for 2 days',dn_xp10:'+10 pass levels',ds_xp10:'Instantly 1000 season pass XP',dn_rep:'Reputation +300',ds_rep:'Unlock new hardware tiers faster',dn_spin:'Extra daily wheel spin',ds_spin:'Resets the daily wheel timer',dg_spin:'Daily wheel is ready again!',dg_rep:'+300 reputation!',dg_starter:'Starter pack received! {p}',dg_farmer:'Farmer pack: slot and X2 farm for 2 days!',dg_xp:'+1000 pass XP!',payWait:'Payment done, adding your reward…',dualNo:'A second GPU needs a board tagged “2×GPU” and a CPU with power 20+. GPU replaced.',dualOk:'Second GPU installed! Power goes up',gpu2:'Second GPU',
@@ -966,7 +966,7 @@ function pay(what){
   if(window.GARNEX_API&&tg&&tg.initData&&tg.openInvoice){serverPay(what);return}
   document.getElementById('payTitle').textContent=t('payT')+' · '+st+' ⭐';document.getElementById('payTxt').textContent=t('payTxt');
   document.getElementById('payOk').textContent=t('payDemo');
-  if(window.GARNEX_DEMO===false){document.getElementById('payTxt').textContent=S.lang==='en'?'Payments are coming soon. Stay tuned!':'Покупки скоро появятся. Следите за обновлениями!';document.getElementById('payOk').hidden=true;var T=window.Telegram&&Telegram.WebApp;document.getElementById('payTxt').textContent+=' ['+'v2.11'+' · api:'+(window.GARNEX_API?'да':'НЕТ')+' · tg:'+(T?'да':'НЕТ')+' · init:'+(T&&T.initData?'да':'НЕТ')+' · invoice:'+(T&&T.openInvoice?'да':'НЕТ')+' · ver:'+(T&&T.version||'-')+' · '+(T&&T.platform||'-')+']'}document.getElementById('payNo').textContent=t('cancel');
+  if(window.GARNEX_DEMO===false){document.getElementById('payTxt').textContent=S.lang==='en'?'Payments are coming soon. Stay tuned!':'Покупки скоро появятся. Следите за обновлениями!';document.getElementById('payOk').hidden=true;var T=window.Telegram&&Telegram.WebApp;document.getElementById('payTxt').textContent+=' ['+'v2.12'+' · api:'+(window.GARNEX_API?'да':'НЕТ')+' · tg:'+(T?'да':'НЕТ')+' · init:'+(T&&T.initData?'да':'НЕТ')+' · invoice:'+(T&&T.openInvoice?'да':'НЕТ')+' · ver:'+(T&&T.version||'-')+' · '+(T&&T.platform||'-')+']'}document.getElementById('payNo').textContent=t('cancel');
   document.getElementById('pay').hidden=false;document.getElementById('payOk').focus();
 }
 const itemKey=w=>typeof w==='number'?'pack'+w:w;
@@ -1005,6 +1005,8 @@ function applyGrant(g){
   else if(g.type==='slot'){if(S.farm.slots<MAXS)S.farm.slots++;else S.money+=500000;toast(t('slotBought'),'win')}
   else if(g.type==='boost'){accrue();S.farm.boost=Math.max(Date.now(),S.farm.boost||0)+864e5;toast(t('boostGot'),'win')}
   else if(g.type==='season'){S.money+=a;setTimeout(()=>toast(t('seasonGot',{p:g.id||'',m:fmt(a)}),'win'),600)}
+  else if(g.type==='nolim_on'){S.noLim=true;toast('♾ Лимит рулетки снят','win')}
+  else if(g.type==='nolim_off'){S.noLim=false;toast('Лимит рулетки снова действует')}
   else if(g.type==='part'&&part(g.id)){addInv(g.id,0);toast('🎁 '+pn(part(g.id)),'win')}
 }
 function admPost(path,body){const tg=Telegram.WebApp;return fetch(API()+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({initData:tg.initData},body))}).then(r=>r.json())}
@@ -1023,6 +1025,7 @@ function admView(){
   <div class="adm-sec"><h3>Деньги (${cs})</h3><div class="adm-row"><input id="admMoney" type="number" inputmode="numeric" placeholder="Сумма в ${cs}"><button class="btn" data-agive="money">Выдать</button></div>
    <div class="adm-row">${[10000,100000,1000000].map(v=>`<button class="btn alt sm" data-aquick="${v}">+${num(v)} ${cs}</button>`).join('')}</div></div>
   <div class="adm-sec"><h3>VIP-пропуск</h3><div class="adm-row"><button class="btn gold" data-agive="vip_on">Включить VIP</button><button class="btn alt" data-agive="vip_off">Забрать VIP</button></div></div>
+  <div class="adm-sec"><h3>Лимит рулетки</h3><p class="hint" style="margin:0 0 8px">Обычно: до 200 000 ₽ за прокрутку и 500 000 ₽ в день</p><div class="adm-row"><button class="btn gold" data-agive="nolim_on">♾ Снять лимит</button><button class="btn alt" data-agive="nolim_off">Вернуть лимит</button></div></div>
   <div class="adm-sec"><h3>Репутация и опыт пропуска</h3>
    <div class="adm-row"><input id="admRep" type="number" inputmode="numeric" placeholder="Репутация"><button class="btn" data-agive="rep">Выдать</button></div>
    <div class="adm-row"><input id="admXp" type="number" inputmode="numeric" placeholder="Опыт (100 = 1 уровень)"><button class="btn" data-agive="xp">Выдать</button></div></div>
@@ -1134,7 +1137,7 @@ const CHIPS_RUB=[100,500,1000,5000,10000];
 const RMAX_SPIN=200000,RMAX_DAY=500000;
 const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const betUsed=()=>S.betDay&&S.betDay.d===todayKey()?S.betDay.v:0;
-const rLimS=()=>RMAX_SPIN*CUR.RUB.r,rLimD=()=>RMAX_DAY*CUR.RUB.r;
+const rLimS=()=>S.noLim?Infinity:RMAX_SPIN*CUR.RUB.r,rLimD=()=>S.noLim?Infinity:RMAX_DAY*CUR.RUB.r;
 let rCustom='';
 let rBets={1:0,2:0,5:0,10:0},rLast=null,rChip=1,rAng=0,rSpin=false,rRes=null;
 const rTotal=()=>Object.values(rBets).reduce((a,b)=>a+b,0);
@@ -1163,7 +1166,7 @@ function roulView(){
   <div class="rtiles">${[1,2,5,10].map(m=>`<button class="rt" data-rbet="${m}" style="--c:${RCOL[m]}" ${rSpin?'disabled':''}><b>x${m}</b><em>${rBets[m]?fmt(rBets[m]):'—'}</em></button>`).join('')}</div>
   <div class="chips">${chips.map((c,i)=>`<button class="chip2 ${rChip===i?'act':''}" data-rchip="${i}">${fmt(c)}</button>`).join('')}</div>
   <div class="srch" style="margin-top:8px"><input id="rAmt" type="number" inputmode="numeric" min="1" placeholder="${t('rOwn',{c:CUR[S.cur].s})}" value="${rCustom}"><button class="chip2 ${rChip==='c'?'act':''}" data-rchip="c" style="min-height:44px">${t('rOwnBtn')}</button></div>
-  <p class="hint" style="margin:6px 2px 0">${t('rLim',{a:fmt(rLimS()),b:fmt(Math.max(0,rLimD()-betUsed()))})}</p>
+  <p class="hint" style="margin:6px 2px 0">${S.noLim?t('rNoLim'):t('rLim',{a:fmt(rLimS()),b:fmt(Math.max(0,rLimD()-betUsed()))})}</p>
   <div class="row" style="margin-top:10px"><button class="btn alt" data-rclear="1" ${rSpin||!rTotal()?'disabled':''}>${t('rClear')}</button><button class="btn gold" data-rspin="1" ${rSpin||!rTotal()?'disabled':''}>${t('rSpin')} · ${fmt(rTotal())}</button></div>
   <p class="hint" style="margin-top:10px">${t('rHint')}</p>`;
   return h;
