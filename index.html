@@ -386,7 +386,7 @@ s.old{color:var(--mut);font-weight:600;font-size:13px}
     </div></div>
   <div class="set"><h3 data-i="currency">Валюта</h3><div class="seg" role="group"><button data-cur="KZT">₸</button><button data-cur="RUB">₽</button><button data-cur="USD">$</button></div></div>
   <div class="set"><h3 data-i="language">Язык</h3><div class="seg" role="group"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></div>
-  <p class="hint">GarNexPC v2.15</p>
+  <p class="hint">GarNexPC v2.16</p>
 </div></div></div></div>
 <style>
 #rev{position:fixed;inset:0;z-index:45;background:rgba(6,4,14,.6);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px}
@@ -530,7 +530,11 @@ add('case',{id:'vx6',n:'GarNex Monolith XL',t:1,price:220000,rgb:1,p:4,vip:1});
 // корпуса необычных форм: витрины, ПК-столы, кубы, огромные башни
 [['In Win 925 (витрина)',3,120000,1,3],['In Win 309 (витрина)',2,85000,1,2],['Lian Li DK-07 (ПК-стол)',4,350000,1,4],['ПК-стол Neon Desk RGB',3,220000,1,3],['Thermaltake Core V21 (куб)',1,35000,0,1],['Cooler Master HAF 700',4,140000,1,3],['Thermaltake View 71 RGB',3,100000,1,3],['Phanteks Evolv X',2,75000,1,2]
 ].forEach(([n,t,price,rgb,p])=>add('case',{n,t,price,rgb,p}));
-P.forEach(p=>{if(p.c==='ssd'&&p.g==='SSD SATA')p.hide=1;if(p.c==='psu'&&p.watt>1200)p.hide=1});
+// мощные блоки питания до 3000 Вт
+[['MSI MEG Ai1300P',1300,'80+ Platinum',3,135000],['Corsair HX1500i',1500,'80+ Platinum',3,160000],['ASUS ROG Thor 1600W Titanium',1600,'80+ Titanium',4,210000],['Corsair AX1600i',1600,'80+ Titanium',4,220000],
+ ['SilverStone HELA 2050R',2050,'80+ Platinum',4,260000],['Super Flower Leadex Titanium 2800W',2800,'80+ Titanium',4,360000],['Bitmain APW12 3000W',3000,'80+ Platinum',4,320000]
+].forEach(([n,watt,cert,t,price])=>add('psu',{n,watt,cert,t,price}));
+P.forEach(p=>{if(p.c==='ssd'&&p.g==='SSD SATA')p.hide=1;if(p.c==='psu'&&p.watt>3000)p.hide=1;if(p.c==='psu'&&p.watt>=1300)p.g='от 1300 Вт'});
 P.forEach(p=>{if(p.c==='cool'&&p.aio){const m=p.n.match(/(240|280|360|420)/);p.rad=m?+m[1]:360}});
 const LAYS={'In Win 925 (витрина)':[5.6,4.5,'wide'],'In Win 309 (витрина)':[5.4,4.5,'wide'],'Lian Li DK-07 (ПК-стол)':[5.2,4.6,'desk'],'ПК-стол Neon Desk RGB':[5.2,4.6,'desk'],'Thermaltake Core V21 (куб)':[4.3,4.5,'cube'],'Cooler Master HAF 700':[5.6,5.6,'huge'],'Thermaltake View 71 RGB':[5.0,5.3],'Phanteks Evolv X':[4.7,4.9],'Jonsbo D41 Mesh':[4.2,4.5,'compact'],'Jonsbo TK-1':[4.3,4.4,'dual'],'be quiet! Pure Base 500DX':[4.6,4.75],'Fractal Design Torrent':[5.0,5.0],'Corsair 7000D Airflow':[5.3,5.3],'NZXT H9 Flow':[5.0,4.8,'dual'],'Montech King 95 Pro':[5.0,4.75,'dual'],'Cougar Duoface Pro RGB':[4.4,4.6],'Lian Li Lancool 216':[4.7,4.8],'Aerocool Cylon Mini':[4.0,4.45,'compact'],'Zalman S2':[4.1,4.5,'compact'],'Cooler Master Q300L':[3.9,4.4,'compact'],'DeepCool CC560':[4.4,4.6],'Montech Air 903':[4.7,4.8],'NZXT H5 Flow':[4.3,4.6],'Corsair 4000D Airflow':[4.6,4.7],'Fractal Design North':[4.6,4.75],'Lian Li O11 Dynamic EVO':[5.0,4.6,'dual'],'Lian Li O11 Vision':[5.0,4.7,'dual'],'HYTE Y60':[4.8,4.7,'dual'],'Phanteks NV7':[5.3,5.1,'dual'],'Corsair 5000D RGB':[4.9,4.95],'GarNex Phantom RGB':[4.8,4.9],'GarNex Monolith XL':[5.3,5.2]};
 const layOf=p=>{const l=p&&LAYS[p.n];return l?{W:l[0],H:l[1],lay:l[2]||'std'}:{W:4.5,H:4.6,lay:p&&p.open?'open':'std'}};
@@ -554,7 +558,7 @@ ru:{rep:'Репутация',day:'День',test:'Запустить тест',c
  myAds:'Мои объявления',adNote:'Покупатель найдётся в один из следующих дней',unlist:'Снять',listed:'Выставил {n} за {m}. Ждём покупателя',adSold:'На барахолке купили {n} за {m}',
  hagOk:'{s} уступил: теперь {m}',hagNo:'{s} обиделся и поднял цену до {m}',minPts:'от {n} очков',budget:'бюджет до {m}',wantsRgb:'хочет RGB',sellFor:'Продать за {m}',weak:'Сборка слабовата',buildFirst:'Сначала собери и протестируй ПК',
  noClients:'Клиенты на сегодня закончились',soldN:'Продано компьютеров: {n}',next:'Следующий день →',
- 'Башни':'Башни','Водянки':'Водянки',w1:'до 500 Вт',w2:'500–750 Вт',w3:'от 850 Вт',
+ 'Башни':'Башни','Водянки':'Водянки',w1:'до 500 Вт',w2:'500–750 Вт',w3:'850–1200 Вт',w4:'от 1300 Вт',
  pass:'Пропуск',season:'Сезон 1 · Неон',lvl:'Уровень',xpTo:'{a} / 100 опыта до следующего уровня',maxLvl:'Максимальный уровень!',free:'Обычный',vipT:'VIP',
  buyVip:'Купить VIP-пропуск',vipOn:'VIP активен',claim:'Забрать',claimAll:'Забрать всё ({n})',got:'Получено',
  perksT:'Что даёт VIP',perks:['Эксклюзивное железо GarNex: 2 корпуса, водянка, память, блок питания и RTX 5090 GarNex Edition','Награды VIP-дорожки на всех 50 уровнях, включая слот фермы','Опыт ×1,5','Скидка 10% в магазине','Клиенты платят на 10% больше','+2 клиента каждый день','Аренда мастерской бесплатно','Торг удаётся в 3 случаях из 4','Ферма: майнинг +20%, кошелёк копит 24 часа вместо 8'],
@@ -589,7 +593,7 @@ en:{rep:'Reputation',day:'Day',test:'Run test',clear:'Remove parts',hint:'Drag t
  myAds:'My listings',adNote:'A buyer will turn up in the coming days',unlist:'Remove',listed:'Listed {n} for {m}. Waiting for a buyer',adSold:'Sold {n} on the flea market for {m}',
  hagOk:'{s} gave in: now {m}',hagNo:'{s} got offended and raised the price to {m}',minPts:'min {n} pts',budget:'budget up to {m}',wantsRgb:'wants RGB',sellFor:'Sell for {m}',weak:'Build too weak',buildFirst:'Build and test a PC first',
  noClients:'No more clients today',soldN:'PCs sold: {n}',next:'Next day →',
- 'Башни':'Air coolers','Водянки':'Liquid (AIO)',w1:'under 500 W',w2:'500–750 W',w3:'850 W+',
+ 'Башни':'Air coolers','Водянки':'Liquid (AIO)',w1:'under 500 W',w2:'500–750 W',w3:'850–1200 W',w4:'1300 W+',
  pass:'Pass',season:'Season 1 · Neon',lvl:'Level',xpTo:'{a} / 100 XP to next level',maxLvl:'Max level!',free:'Free',vipT:'VIP',
  buyVip:'Buy VIP pass',vipOn:'VIP active',claim:'Claim',claimAll:'Claim all ({n})',got:'Claimed',
  perksT:'What VIP gives you',perks:['Exclusive GarNex hardware: 2 cases, AIO, RAM, PSU and RTX 5090 GarNex Edition','VIP track rewards on all 50 levels, including a farm slot','XP ×1.5','10% off in the shop','Clients pay 10% more','+2 clients every day','Free workshop rent','Haggling works 3 times out of 4','Farm: +20% mining, wallet fills for 24 hours instead of 8'],
@@ -623,7 +627,7 @@ const fmt=n=>{const c=CUR[S.cur],v=n/c.r,r=Math.abs(v)>=100?Math.round(v):Math.r
 const catN=c=>t(c);
 const pn=p=>S.lang==='en'?p.n.replace('Боксовый кулер','Stock cooler').replace('(открытый)','(open frame)').replace('(витрина)','(showcase)').replace('(ПК-стол)','(desk PC)').replace('ПК-стол ','Desk PC ').replace('(куб)','(cube)').replace(/ ГБ/g,' GB').replace(/ ТБ/g,' TB'):p.n;
 const sn=p=>S.lang==='en'?String(p.sh||'').replace(/ ГБ/g,' GB').replace(/ ТБ/g,' TB'):p.sh;
-const gN=g=>g==='до 500 Вт'?t('w1'):g==='500–750 Вт'?t('w2'):g==='от 850 Вт'?t('w3'):t(g);
+const gN=g=>g==='до 500 Вт'?t('w1'):g==='500–750 Вт'?t('w2'):g==='от 850 Вт'?t('w3'):g==='от 1300 Вт'?t('w4'):t(g);
 
 /* ---------- PEOPLE ---------- */
 const RU=[['Алексей','Alexey'],['Дмитрий','Dmitry'],['Иван','Ivan'],['Сергей','Sergey'],['Андрей','Andrey'],['Максим','Maxim'],['Артём','Artyom'],['Никита','Nikita'],['Егор','Egor'],['Михаил','Mikhail'],['Владимир','Vladimir'],['Павел','Pavel'],['Кирилл','Kirill'],['Денис','Denis'],['Олег','Oleg'],['Роман','Roman'],['Анна','Anna'],['Мария','Maria'],['Екатерина','Ekaterina'],['Ольга','Olga'],['Наталья','Natalya'],['Дарья','Darya'],['Ксения','Ksenia'],['Полина','Polina'],['Виктория','Victoria'],['Светлана','Svetlana'],['Юлия','Yulia'],['Ирина','Irina'],['Елена','Elena'],['Илья','Ilya'],['Григорий','Grigory'],['Василий','Vasily']];
@@ -995,7 +999,7 @@ function pay(what){
   if(window.GARNEX_API&&tg&&tg.initData&&tg.openInvoice){serverPay(what);return}
   document.getElementById('payTitle').textContent=t('payT')+' · '+st+' ⭐';document.getElementById('payTxt').textContent=t('payTxt');
   document.getElementById('payOk').textContent=t('payDemo');
-  if(window.GARNEX_DEMO===false){document.getElementById('payTxt').textContent=S.lang==='en'?'Payments are coming soon. Stay tuned!':'Покупки скоро появятся. Следите за обновлениями!';document.getElementById('payOk').hidden=true;var T=window.Telegram&&Telegram.WebApp;document.getElementById('payTxt').textContent+=' ['+'v2.15'+' · api:'+(window.GARNEX_API?'да':'НЕТ')+' · tg:'+(T?'да':'НЕТ')+' · init:'+(T&&T.initData?'да':'НЕТ')+' · invoice:'+(T&&T.openInvoice?'да':'НЕТ')+' · ver:'+(T&&T.version||'-')+' · '+(T&&T.platform||'-')+']'}document.getElementById('payNo').textContent=t('cancel');
+  if(window.GARNEX_DEMO===false){document.getElementById('payTxt').textContent=S.lang==='en'?'Payments are coming soon. Stay tuned!':'Покупки скоро появятся. Следите за обновлениями!';document.getElementById('payOk').hidden=true;var T=window.Telegram&&Telegram.WebApp;document.getElementById('payTxt').textContent+=' ['+'v2.16'+' · api:'+(window.GARNEX_API?'да':'НЕТ')+' · tg:'+(T?'да':'НЕТ')+' · init:'+(T&&T.initData?'да':'НЕТ')+' · invoice:'+(T&&T.openInvoice?'да':'НЕТ')+' · ver:'+(T&&T.version||'-')+' · '+(T&&T.platform||'-')+']'}document.getElementById('payNo').textContent=t('cancel');
   document.getElementById('pay').hidden=false;document.getElementById('payOk').focus();
 }
 const itemKey=w=>typeof w==='number'?'pack'+w:w;
